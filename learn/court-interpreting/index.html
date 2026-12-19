@@ -155,15 +155,17 @@ const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='
  '<div class="ln" data-k="en">'+ctl('English','en')+'<div class="t" lang="en">'+esc(en)+'</div></div>'+
  '<div class="ln" data-k="ru">'+ctl('Русский','ru')+'<div class="t" lang="ru">'+esc(ru)+'</div></div>'+
  (sg[4]&&origLang!=='uk'?'<div class="ln" data-k="uk">'+ctl('Українська','uk')+'<div class="t" lang="uk">'+esc(sg[4])+'</div></div>':'')+'</div>';};
+const ptsHtml=(lid,sec,pts)=>'<div class="pts">'+pts.map((p,i)=>'<div class="pt" data-pt="'+lid+'|'+sec+'|'+i+'"><h3>'+esc(p[0])+'</h3><div class="ptx">'+esc(p[1])+'</div></div>').join('')+'</div>';
+const ptLang=lang=>{const T=window.CVP_POINTS||{};document.querySelectorAll('.pt[data-pt]').forEach(el=>{const [lid,sec,i]=el.dataset.pt.split('|');const l=L.find(x=>x.id===lid);const src=(sec==='U'?l.compare_uk:l.compare).points[+i];const tr=(T[el.dataset.pt]||{})[lang]||src;el.querySelector('h3').textContent=tr[0];el.querySelector('.ptx').textContent=tr[1];el.lang=(T[el.dataset.pt]||{})[lang]?lang:'en';});};
 const compU=l=>{const cp=l.compare_uk;return '<div class="clip"><h3>Ukrainian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'U',si,sg,'uk')).join('')+'</div>'+
- '<div class="pts">'+cp.points.map(p=>'<div class="pt"><h3>'+esc(p[0])+'</h3>'+esc(p[1])+'<div style="margin-top:6px">'+say('en',p[0]+'. '+p[1],'Listen')+'</div></div>').join('')+'</div>';};
+ ptsHtml(l.id,'U',cp.points);};
 const html=L.map(l=>{
  if(l.upcoming)return '<section class="lesson up" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+' · coming next</div><h1>'+esc(l.title)+'</h1><p class="intro">'+esc(l.intro)+'</p></div></div></section>';
  const clips=l.drills.map((c,ci)=>'<div class="clip"><h3>US clip '+c.clip+' · '+esc(c.speaker)+'</h3><div class="meta">'+esc(c.court)+' · '+esc(c.note)+' · <a href="https://www.youtube.com/watch?v='+c.vid+'">source on YouTube</a></div>'+
    c.segs.map((sg,si)=>segHtml(l.id,ci,si,sg,'en')).join('')+'</div>').join('');
  const cp=l.compare;
  const comp='<div class="clip"><h3>Russian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'R',si,sg,'ru')).join('')+'</div>'+
-   '<div class="pts">'+cp.points.map(p=>'<div class="pt"><h3>'+esc(p[0])+'</h3>'+esc(p[1])+'<div style="margin-top:6px">'+say('en',p[0]+'. '+p[1],'Listen')+'</div></div>').join('')+'</div>';
+   ptsHtml(l.id,'R',cp.points);
  const voc='<table class="vocab"><thead><tr><th>English</th><th>Русский</th><th>Українська</th></tr></thead><tbody>'+l.vocab.map((v,vi)=>'<tr data-rid="'+l.id+'-v'+vi+'"><td>'+esc(v[0])+'<div>'+say('en',v[0])+'</div></td><td lang="ru">'+esc(v[1])+'<div>'+say('ru',v[1].replace(/\(.*?\)/g,''))+'</div></td><td lang="uk">'+(v[2]?esc(v[2])+'<div>'+say('uk',v[2].replace(/\(.*?\)/g,''))+'</div>':'')+'</td></tr>').join('')+'</tbody></table>';
  const why='<div class="why">'+l.why.map(w=>'<div class="w"><h3>'+esc(w.h)+'</h3><div>'+esc(w.en)+'</div><div>'+say('en',w.h.replace(/[“”]/g,'')+'. '+w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
  const ety='<div class="why">'+l.etym.map(w=>'<div class="w"><div>'+esc(w.en)+'</div><div>'+say('en',w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
@@ -175,6 +177,7 @@ const html=L.map(l=>{
   (l.compare_uk?'<h2>The Ukrainian court: same moment, different system</h2><p class="note">Ukrainian → English practice, and what differs. Everyday cases from the courts’ own broadcasts; the Ukrainian text is our cleaned-up reading of auto-captions, names left out.</p>'+compU(l):'')+'<h2>Word choices and why</h2>'+why+'<h2>Where the words come from</h2>'+ety+'<h2>Sight translation</h2>'+sight+'</div></div></section>';
 }).join('');
 $('lessons').innerHTML=html;
+{let lg='en';try{lg=localStorage.getItem('stsLang')||'en'}catch(e){}ptLang(lg);document.addEventListener('stslang',e=>ptLang(e.detail));}
 $('lessonnav').innerHTML=L.map(l=>'<a href="#'+l.id+'">'+l.id+(l.upcoming?' (next)':'')+'</a>').join(' · ');
 applyHide();
 try{localStorage.removeItem('cvp-removed');}catch(e){}

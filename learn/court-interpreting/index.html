@@ -74,6 +74,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:t
 .note{color:var(--muted);font-size:13px}
 .td{border:0;background:none;cursor:pointer;font-size:16px;opacity:.55;padding:2px 6px;border-radius:6px;min-height:30px}.td:hover{opacity:1;background:#f0d9d4}
 .gone{display:none!important}
+.ctl:has(a.edge){flex-wrap:wrap}.edgew{flex-basis:100%;padding-left:61px}a.edge{display:inline-block;margin:4px 0 0;font:700 11px/1 'PT Sans',sans-serif;color:#0b5cad;text-decoration:none;padding:4px 6px;border:1px solid #b9d3ee;border-radius:10px;background:#f2f8ff;white-space:nowrap}a.edge:hover{background:#e3f0ff}.flash{animation:fl 2.4s ease-out}@keyframes fl{0%{background:#fff3c4}100%{background:transparent}}
 #nvpop{position:fixed;inset:0;z-index:100;background:rgba(10,25,20,.45);display:grid;place-items:center;padding:16px}#nvpop[hidden]{display:none}#nvpop .nvbox{background:#fff;color:#14231d;max-width:440px;border-radius:12px;padding:22px 22px 18px;box-shadow:0 18px 50px rgba(0,0,0,.3)}#nvpop h3{margin:0 0 8px;font-family:'PT Serif',serif;font-size:20px}#nvpop p{margin:0 0 16px;line-height:1.5}#nvpop .nvbtns{display:flex;gap:10px;flex-wrap:wrap}#nvpop a.b{text-decoration:none;display:inline-flex;align-items:center}
 </style>
 </head>
@@ -110,7 +111,7 @@ const noVoicePop=lang=>{const isWin=/Windows/.test(navigator.userAgent),isEdge=/
  let msg=lang==='uk'?(isChrome?'Chrome does not have a built-in Ukrainian voice. The Ukrainian lines play in Microsoft Edge, which comes with every Windows PC.':'This browser does not have a Ukrainian voice. The Ukrainian lines play in Microsoft Edge, which comes with every Windows PC.'):NOVOICE[lang];
  let d=document.getElementById('nvpop');if(!d){d=document.createElement('div');d.id='nvpop';d.setAttribute('role','dialog');d.setAttribute('aria-modal','true');d.innerHTML='<div class="nvbox"><h3></h3><p></p><div class="nvbtns"></div></div>';document.body.append(d);d.addEventListener('click',e=>{if(e.target===d||e.target.dataset.close)d.hidden=true;});document.addEventListener('keydown',e=>{if(e.key==='Escape')d.hidden=true;});}
  d.querySelector('h3').textContent='No '+nm+' voice in this browser';d.querySelector('p').textContent=msg;
- d.querySelector('.nvbtns').innerHTML=(lang==='uk'&&isWin&&!isEdge?'<a class="b d" href="microsoft-edge:'+location.href.replace(/"/g,'')+'">Open this page in Edge</a>':'')+'<button class="b s" type="button" data-close="1">Close</button>';
+ d.querySelector('.nvbtns').innerHTML=(lang==='uk'&&isWin&&!isEdge?'<a class="b d" href="microsoft-edge:'+(location.href.split('#')[0]+(window.__lastLine?'#'+window.__lastLine:'')).replace(/"/g,'')+'">Open this page in Edge</a>':'')+'<button class="b s" type="button" data-close="1">Close</button>';
  d.hidden=false;d.querySelector('.nvbtns > *').focus();};
 const NOVOICE={uk:'This device has no Ukrainian voice. Open this page in Microsoft Edge (it includes Ukrainian voices), or on a phone with Ukrainian text-to-speech. The Ukrainian text is shown here.',ru:'This device has no Russian voice. The Russian text is shown here.',en:'This device has no English voice.'};
 const LOC={en:'en-US',ru:'ru-RU',uk:'uk-UA'},LBL={en:'English',ru:'Русский',uk:'Українська'};
@@ -148,7 +149,7 @@ const play=async ctl=>{
  if(it.kind==='yt'){big(false);now(it.label,it.text);const p=await getP();if(!cur||cur.ctl!==ctl)return;const me=cur;
   me.started=false;onEnded=()=>{if(cur===me&&me.started)finish();};p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});me.b=it.b;me.a=it.a;
   me.iv=setInterval(()=>{if(cur!==me)return clearInterval(me.iv);try{const ct=p.getCurrentTime();if(me.started&&ct>=it.a-1&&ct>=it.b-0.05){p.pauseVideo();finish();}}catch(e){}},60);}
- else{if(!voices.length)loadV();if(voices.length&&!pickVoice(it.lang)){setCtl(ctl,null);cur=null;now(it.label,it.text);noVoicePop(it.lang);return;}big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
+ else{if(!voices.length)loadV();if(voices.length&&!pickVoice(it.lang)){const hh=ctl.closest('[id^="x-"]');window.__lastLine=hh?hh.id:'';setCtl(ctl,null);cur=null;now(it.label,it.text);noVoicePop(it.lang);return;}big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
 };
 const pause=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='playing')return;cur.state='paused';try{speechSynthesis.pause();}catch(e){}setCtl(cur.ctl,'paused');now('Paused',cur.txt);};
 const resume=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='paused')return;cur.state='playing';setCtl(cur.ctl,'playing');now(LBL[cur.lang]||'',cur.txt);try{speechSynthesis.resume();}catch(e){}const me=cur;setTimeout(()=>{if(cur===me&&me.state==='playing'&&!speechSynthesis.speaking)speakFrom(me,me.pos||0);},400);};
@@ -185,6 +186,15 @@ const html=L.map(l=>{
   (l.compare_uk?'<h2>The Ukrainian court: same moment, different system</h2><p class="note">Ukrainian → English practice, and what differs. Everyday cases from the courts’ own broadcasts; the Ukrainian text is our cleaned-up reading of auto-captions, names left out.</p>'+compU(l):'')+'<h2>Word choices and why</h2>'+why+'<h2>Where the words come from</h2>'+ety+'<h2>Sight translation</h2>'+sight+'</div></div></section>';
 }).join('');
 $('lessons').innerHTML=html;
+// anchors so a line can be opened directly (used by the Edge links)
+document.querySelectorAll('[data-rid]:not(button)').forEach(el=>{if(!el.id)el.id='x-'+el.dataset.rid;});
+// Windows Chrome (no Ukrainian voice): add an "Edge" link beside every Ukrainian play button
+const edgeLinks=()=>{const ua=navigator.userAgent;if(!/Windows/.test(ua)||/Edg\//.test(ua))return;if(!voices.length||pickVoice('uk'))return;
+ document.querySelectorAll('.ctl[data-kind="uk"],.ctl[data-lang="uk"]').forEach(c=>{if(c.querySelector('.edge'))return;const host=c.closest('[id^="x-"]');const url=location.href.split('#')[0]+(host?'#'+host.id:'');
+  const a=document.createElement('a');a.className='edge';a.href='microsoft-edge:'+url;a.textContent='Edge ↗';a.title='Chrome has no Ukrainian voice. Open this line in Microsoft Edge';const w=document.createElement('span');w.className='edgew';w.append(a);c.append(w);});};
+edgeLinks();try{speechSynthesis.addEventListener('voiceschanged',()=>{loadV();edgeLinks();});}catch(e){}setTimeout(()=>{loadV();edgeLinks();},1500);
+// arriving with #x-… (e.g. from the Edge link): scroll to that line once the lessons are drawn
+if(location.hash.startsWith('#x-')){const t=document.getElementById(location.hash.slice(1));if(t)setTimeout(()=>{t.scrollIntoView({block:'center'});t.classList.add('flash');},300);}
 {let lg='en';try{lg=localStorage.getItem('stsLang')||'en'}catch(e){}ptLang(lg);document.addEventListener('stslang',e=>ptLang(e.detail));}
 $('lessonnav').innerHTML=L.map(l=>'<a href="#'+l.id+'">'+l.id+(l.upcoming?' (next)':'')+'</a>').join(' · ');
 applyHide();

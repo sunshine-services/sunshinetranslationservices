@@ -30,22 +30,24 @@ window.STS_FF = {
   {w:{ru:'ангина',uk:'ангіна'}, looks:'angina', means:'tonsillitis, strep throat', say:{ru:'стенокардия',uk:'стенокардія'}, court:false}
  ],
  ruuk: [
-  {uk:'неділя', ukm:'Sunday', ru:'неделя', rum:'week'},
-  {uk:'вродливий', ukm:'good-looking, beautiful', ru:'уродливый', rum:'ugly'},
-  {uk:'час', ukm:'time', ru:'час', rum:'hour'},
-  {uk:'година', ukm:'hour; clock', ru:'година', rum:'time, period (bookish)'},
-  {uk:'питати', ukm:'to ask', ru:'питать', rum:'to feed, nourish'},
-  {uk:'луна', ukm:'echo', ru:'луна', rum:'moon'},
-  {uk:'мешкати', ukm:'to live, reside', ru:'мешкать', rum:'to dawdle, delay'},
-  {uk:'наглий', ukm:'sudden', ru:'наглый', rum:'insolent, brazen'},
-  {uk:'шар', ukm:'layer', ru:'шар', rum:'ball, sphere'},
-  {uk:'лава', ukm:'bench', ru:'лава', rum:'lava'},
-  {uk:'дружина', ukm:'wife', ru:'дружина', rum:'armed retinue, squad'},
-  {uk:'чоловік', ukm:'man; husband', ru:'человек', rum:'person, human being'},
-  {uk:'орати', ukm:'to plow', ru:'орать', rum:'to yell'},
-  {uk:'злодій', ukm:'thief', ru:'злодей', rum:'villain, evildoer', court:true},
-  {uk:'лікувати', ukm:'to treat (medically)', ru:'ликовать', rum:'to rejoice'},
-  {uk:'ліжко', ukm:'bed', ru:'ложка', rum:'spoon'},
-  {uk:'краватка', ukm:'necktie', ru:'кровать', rum:'bed'}
+  /* uk word -> its meaning in Russian (ukRu); ru word -> its meaning in Ukrainian (ruUk) */
+  {uk:'краватка', ukRu:'галстук', ru:'кровать', ruUk:'ліжко'},
+  {uk:'ліжко', ukRu:'кровать', ru:'ложка', ruUk:'ложка'},
+  {uk:'неділя', ukRu:'воскресенье', ru:'неделя', ruUk:'тиждень'},
+  {uk:'вродливий', ukRu:'красивый', ru:'уродливый', ruUk:'потворний'},
+  {uk:'час', ukRu:'время', ru:'час', ruUk:'година'},
+  {uk:'година', ukRu:'час', ru:'година', ruUk:'пора, час (книжн.)'},
+  {uk:'питати', ukRu:'спрашивать', ru:'питать', ruUk:'живити, годувати'},
+  {uk:'луна', ukRu:'эхо', ru:'луна', ruUk:'місяць'},
+  {uk:'мешкати', ukRu:'жить, проживать', ru:'мешкать', ruUk:'баритися, гаятися'},
+  {uk:'наглий', ukRu:'внезапный', ru:'наглый', ruUk:'нахабний'},
+  {uk:'шар', ukRu:'слой', ru:'шар', ruUk:'куля'},
+  {uk:'чоловік', ukRu:'мужчина; муж', ru:'человек', ruUk:'людина'},
+  {uk:'орати', ukRu:'пахать', ru:'орать', ruUk:'кричати, горлати'},
+  {uk:'злодій', ukRu:'вор', ru:'злодей', ruUk:'лиходій', court:true},
+  {uk:'лікувати', ukRu:'лечить', ru:'ликовать', ruUk:'радіти, тріумфувати'},
+  {uk:'уважати', ukRu:'считать, полагать', ru:'уважать', ruUk:'поважати'},
+  {uk:'лист', ukRu:'письмо', ru:'лист', ruUk:'аркуш; листок', court:true},
+  {uk:'дружина', ukRu:'жена', ru:'дружина', ruUk:'загін; військо (іст.)'}
  ]
 };

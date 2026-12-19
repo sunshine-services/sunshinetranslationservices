@@ -60,13 +60,13 @@ const D=window.STS_FF,$=id=>document.getElementById(id);
 const U={
  en:{h1:'False friends',lead:'Words that look like an English word but mean something else, and Russian and Ukrainian words that look alike but part ways. They trip up interpreters under pressure. Browse them, then test yourself.',court:'Court and legal words only',foot:'A free study aid from Sunshine Translation Services. Meanings are the most common ones; context can change them, so check a dictionary for anything that matters.',
   pairs:{ru:'English ↔ Russian',uk:'English ↔ Ukrainian',ruuk:'Russian ↔ Ukrainian'},modes:{browse:'Browse',quiz:'Quiz'},
-  notm:'Not',means:'Means',say:'For that, say',ukm:'Ukrainian',rum:'Russian',legal:'legal',q:'What does this word mean?',qru:'Russian word',quk:'Ukrainian word',right:'Right.',wrong:'Not quite.',next:'Next word',score:'Score',none:'No words match this filter.'},
+  notm:'Not',means:'Means',say:'For that, say',ukm:'Ukrainian',rum:'Russian',legal:'legal',q:'What does this word mean?',qru:'Russian word',quk:'Ukrainian word',right:'Right.',wrong:'Not quite.',next:'Next word',score:'Score',none:'No words match this filter.',ukw:'Ukrainian',ruw:'Russian',inRu:'in Russian',inUk:'in Ukrainian',quk2:'Ukrainian word. How do you say it in Russian?',qru2:'Russian word. How do you say it in Ukrainian?'},
  ru:{h1:'Ложные друзья переводчика',lead:'Слова, похожие на английские, но означающие другое, а также русские и украинские слова, которые выглядят одинаково, но расходятся по смыслу. Под давлением на них спотыкаются даже опытные переводчики. Просмотрите их, а затем проверьте себя.',court:'Только судебные и юридические слова',foot:'Бесплатное учебное пособие от Sunshine Translation Services. Приведены самые распространённые значения; контекст может их менять, поэтому в важных случаях сверяйтесь со словарём.',
   pairs:{ru:'Английский ↔ русский',uk:'Английский ↔ украинский',ruuk:'Русский ↔ украинский'},modes:{browse:'Список',quiz:'Тест'},
-  notm:'Не',means:'Значит',say:'Вместо этого',ukm:'Украинский',rum:'Русский',legal:'юр.',q:'Что означает это слово?',qru:'Русское слово',quk:'Украинское слово',right:'Верно.',wrong:'Не совсем.',next:'Следующее слово',score:'Счёт',none:'Нет слов по этому фильтру.'},
+  notm:'Не',means:'Значит',say:'Вместо этого',ukm:'Украинский',rum:'Русский',legal:'юр.',q:'Что означает это слово?',qru:'Русское слово',quk:'Украинское слово',right:'Верно.',wrong:'Не совсем.',next:'Следующее слово',score:'Счёт',none:'Нет слов по этому фильтру.',ukw:'Укр.',ruw:'Рус.',inRu:'по-русски',inUk:'по-украински',quk2:'Украинское слово. Как это сказать по-русски?',qru2:'Русское слово. Как это сказать по-украински?'},
  uk:{h1:'Хибні друзі перекладача',lead:'Слова, схожі на англійські, але з іншим значенням, а також російські й українські слова, що виглядають однаково, але мають різний зміст. Під тиском на них спотикаються навіть досвідчені перекладачі. Перегляньте їх, а потім перевірте себе.',court:'Лише судові та юридичні слова',foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Наведено найпоширеніші значення; контекст може їх змінювати, тож у важливих випадках звіряйтеся зі словником.',
   pairs:{ru:'Англійська ↔ російська',uk:'Англійська ↔ українська',ruuk:'Російська ↔ українська'},modes:{browse:'Список',quiz:'Тест'},
-  notm:'Не',means:'Означає',say:'Натомість',ukm:'Українська',rum:'Російська',legal:'юр.',q:'Що означає це слово?',qru:'Російське слово',quk:'Українське слово',right:'Правильно.',wrong:'Не зовсім.',next:'Наступне слово',score:'Рахунок',none:'Немає слів за цим фільтром.'}
+  notm:'Не',means:'Означає',say:'Натомість',ukm:'Українська',rum:'Російська',legal:'юр.',q:'Що означає це слово?',qru:'Російське слово',quk:'Українське слово',right:'Правильно.',wrong:'Не зовсім.',next:'Наступне слово',score:'Рахунок',none:'Немає слів за цим фільтром.',ukw:'Укр.',ruw:'Рос.',inRu:'російською',inUk:'українською',quk2:'Українське слово. Як це сказати російською?',qru2:'Російське слово. Як це сказати українською?'}
 };
 let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
 let pickI=-1,pair='ru',mode='browse',court=false,cur=null,good=0,tries=0,answered=false;
@@ -84,7 +84,7 @@ function bar(){
 function browse(){
  const L=items();if(!L.length){$('out').innerHTML='<p>'+T('none')+'</p>';return;}
  $('out').innerHTML='<div class="grid">'+L.map(x=>{
-  if(pair==='ruuk')return '<div class="ff"><div class="w" lang="uk">'+esc(x.uk)+(x.court?'<span class="tag">'+T('legal')+'</span>':'')+'</div><dl><dt>'+T('ukm')+'</dt><dd>'+esc(x.ukm)+'</dd><dt>'+T('rum')+'</dt><dd><span lang="ru">'+esc(x.ru)+'</span>: '+esc(x.rum)+'</dd></dl></div>';
+  if(pair==='ruuk')return '<div class="ff"><div class="w"><span lang="uk">'+esc(x.uk)+'</span> · <span lang="ru">'+esc(x.ru)+'</span>'+(x.court?'<span class="tag">'+T('legal')+'</span>':'')+'</div><dl><dt>'+T('ukw')+'</dt><dd><b lang="uk">'+esc(x.uk)+'</b> = <span lang="ru">'+esc(x.ukRu)+'</span> '+T('inRu')+'</dd><dt>'+T('ruw')+'</dt><dd><b lang="ru">'+esc(x.ru)+'</b> = <span lang="uk">'+esc(x.ruUk)+'</span> '+T('inUk')+'</dd></dl></div>';
   return '<div class="ff"><div class="w" lang="'+pair+'">'+esc(x.w[pair])+(x.court?'<span class="tag">'+T('legal')+'</span>':'')+'</div><dl><dt>'+T('notm')+'</dt><dd class="no">'+esc(x.looks)+'</dd><dt>'+T('means')+'</dt><dd>'+esc(x.means)+'</dd><dt>'+T('say')+'</dt><dd lang="'+pair+'">'+esc(x.say[pair])+'</dd></dl></div>';
  }).join('')+'</div>';
 }
@@ -92,8 +92,9 @@ function newQ(){
  const L=items();if(!L.length){$('out').innerHTML='<p>'+T('none')+'</p>';return;}
  const x=L[Math.floor(Math.random()*L.length)];answered=false;pickI=-1;
  if(pair==='ruuk'){
-  const useUk=Math.random()<.5;const others=D.ruuk.filter(y=>y!==x);const r=others[Math.floor(Math.random()*others.length)];
-  cur={label:useUk?T('quk'):T('qru'),word:useUk?x.uk:x.ru,lang:useUk?'uk':'ru',right:useUk?x.ukm:x.rum,opts:shuffle([useUk?x.ukm:x.rum,useUk?x.rum:x.ukm,useUk?r.ukm:r.rum]),x:x};
+  const useUk=Math.random()<.5;const others=shuffle(D.ruuk.filter(y=>y!==x));
+  const right=useUk?x.ukRu:x.ruUk,trap=useUk?x.ru:x.uk;let rnd=others.map(y=>useUk?y.ukRu:y.ruUk).find(v=>v!==right&&v!==trap);
+  cur={label:'1',word:useUk?x.uk:x.ru,lang:useUk?'uk':'ru',ansLang:useUk?'ru':'uk',right,opts:shuffle([right,trap,rnd]),x:x};
  }else{
   const others=D.en.filter(y=>y!==x);const r=others[Math.floor(Math.random()*others.length)];
   cur={label:'',word:x.w[pair],lang:pair,right:x.means,opts:shuffle([x.means,x.looks,r.means]),x:x};
@@ -101,10 +102,10 @@ function newQ(){
  drawQ();
 }
 function explain(){const x=cur.x;
- if(pair==='ruuk')return '<span lang="uk">'+esc(x.uk)+'</span> ('+T('ukm')+'): '+esc(x.ukm)+' · <span lang="ru">'+esc(x.ru)+'</span> ('+T('rum')+'): '+esc(x.rum);
+ if(pair==='ruuk')return '<span lang="uk">'+esc(x.uk)+'</span> = <span lang="ru">'+esc(x.ukRu)+'</span> '+T('inRu')+' · <span lang="ru">'+esc(x.ru)+'</span> = <span lang="uk">'+esc(x.ruUk)+'</span> '+T('inUk');
  return T('means')+': '+esc(x.means)+'. '+T('notm')+' “'+esc(x.looks)+'”: '+T('say')+' <span lang="'+pair+'">'+esc(x.say[pair])+'</span>.';}
 function drawQ(){
- $('out').innerHTML='<div class="quiz"><p class="q">'+(cur.label?esc(pair==='ruuk'?(cur.lang==='uk'?T('quk'):T('qru')):cur.label)+' · ':'')+T('q')+'</p><div class="qw" lang="'+cur.lang+'">'+esc(cur.word)+'</div><div class="opts">'+cur.opts.map((o,i)=>'<button type="button" data-o="'+i+'">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="b" id="nx" type="button" hidden>'+T('next')+' →</button><div class="score">'+(tries?T('score')+': '+good+' / '+tries:'')+'</div></div>';
+ $('out').innerHTML='<div class="quiz"><p class="q">'+(pair==='ruuk'?(cur.lang==='uk'?T('quk2'):T('qru2')):T('q'))+'</p><div class="qw" lang="'+cur.lang+'">'+esc(cur.word)+'</div><div class="opts">'+cur.opts.map((o,i)=>'<button type="button" data-o="'+i+'"'+(cur.ansLang?' lang="'+cur.ansLang+'"':'')+'>'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="b" id="nx" type="button" hidden>'+T('next')+' →</button><div class="score">'+(tries?T('score')+': '+good+' / '+tries:'')+'</div></div>';
  if(answered)showAns();
 }
 function showAns(){const ok=cur.opts[pickI]===cur.right;

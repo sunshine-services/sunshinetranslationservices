@@ -81,19 +81,19 @@ const U={
   modes:{watch:'Watch',who:'Game: Who said it?',mean:'Game: What does it mean?',say:'Game: Say it in English'},
   play:'Play the clip',again:'Again',show:'Show the line',more:'When people say it',src:'source on YouTube',
   qwho:'Play the clip. Who says this line?',qmean:'What do people mean when they quote this?',qsay:'Which is the best English rendering?',
-  right:'Right!',wrong:'Not this time.',next:'Next',score:'Score',streak:'Streak',playing:'Playing',done:'Done',said:'said by'},
+  right:'Right!',wrong:'Not this time.',next:'Next',score:'Score',streak:'Streak',playing:'Playing',done:'Done',said:'said by',blocked:'YouTube would not play the clip here. Open the moment on YouTube in a new tab; this page stays open.',openyt:'Watch on YouTube'},
  ru:{h1:'Крылатые фразы из мультфильмов',lead:'Фразы из классических мультфильмов, которые взрослые цитируют каждый день. Послушайте каждую прямо из мультфильма, посмотрите, как она звучит по-английски и по-украински, и узнайте, когда её говорят на самом деле. А потом сыграйте.',cover:'Нажмите ▶ на любой карточке',
   foot:'Бесплатное учебное пособие от Sunshine Translation Services. Фрагменты воспроизводятся из открытых источников на YouTube; на каждой карточке приводится только одна короткая фраза, а переводы, примеры и заметки — наши.',
   modes:{watch:'Смотреть',who:'Игра: кто это сказал?',mean:'Игра: что это значит?',say:'Игра: скажи по-английски'},
   play:'Смотреть фрагмент',again:'Ещё раз',show:'Показать фразу',more:'Когда это говорят',src:'источник на YouTube',
   qwho:'Посмотрите фрагмент. Кто говорит эту фразу?',qmean:'Что имеют в виду, когда цитируют эту фразу?',qsay:'Какой английский вариант лучше?',
-  right:'Верно!',wrong:'Не в этот раз.',next:'Дальше',score:'Счёт',streak:'Серия',playing:'Играет',done:'Готово',said:'говорит'},
+  right:'Верно!',wrong:'Не в этот раз.',next:'Дальше',score:'Счёт',streak:'Серия',playing:'Играет',done:'Готово',said:'говорит',blocked:'YouTube не стал воспроизводить фрагмент здесь. Откройте этот момент на YouTube в новой вкладке; эта страница останется открытой.',openyt:'Смотреть на YouTube'},
  uk:{h1:'Крилаті фрази з мультфільмів',lead:'Фрази з класичних мультфільмів, які дорослі цитують щодня. Послухайте кожну просто з мультфільму, подивіться, як вона звучить англійською та українською, і дізнайтеся, коли її кажуть насправді. А потім пограйте.',cover:'Натисніть ▶ на будь-якій картці',
   foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Фрагменти відтворюються з відкритих джерел на YouTube; на кожній картці наведено лише одну коротку фразу, а переклади, приклади й нотатки — наші.',
   modes:{watch:'Дивитися',who:'Гра: хто це сказав?',mean:'Гра: що це означає?',say:'Гра: скажи англійською'},
   play:'Дивитися фрагмент',again:'Ще раз',show:'Показати фразу',more:'Коли це кажуть',src:'джерело на YouTube',
   qwho:'Перегляньте фрагмент. Хто каже цю фразу?',qmean:'Що мають на увазі, коли цитують цю фразу?',qsay:'Який англійський варіант найкращий?',
-  right:'Правильно!',wrong:'Цього разу ні.',next:'Далі',score:'Рахунок',streak:'Серія',playing:'Грає',done:'Готово',said:'каже'}
+  right:'Правильно!',wrong:'Цього разу ні.',next:'Далі',score:'Рахунок',streak:'Серія',playing:'Грає',done:'Готово',said:'каже',blocked:'YouTube не відтворив фрагмент тут. Відкрийте цей момент на YouTube у новій вкладці; ця сторінка залишиться відкритою.',openyt:'Дивитися на YouTube'}
 };
 let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
 const T=k=>(U[ui]||U.en)[k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -105,17 +105,21 @@ const seen=new Set();
 let P=null,ready;const yp=new Promise(r=>ready=r);
 window.onYouTubeIframeAPIReady=()=>ready();
 const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
-const getP=async()=>{await yp;if(P)return P;await new Promise(r=>{P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r()}});});return P;};
-let iv=null,playingId=null;
+const getP=async()=>{await yp;if(P)return P;await new Promise(r=>{P=new YT.Player('yt',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r(),onError:()=>fallback()}});});return P;};
+let iv=null,playingId=null,wd=null,lastIt=null;
+function fallback(){const it=lastIt;if(!it)return;clearInterval(iv);try{P&&P.stopVideo();}catch(e){}
+  const c=$('cover');c.hidden=false;c.innerHTML='<div><div style="font-size:19px;margin-bottom:12px">'+T('blocked')+'</div><a class="pbtn" style="text-decoration:none;font:600 14.5px Inter,sans-serif" target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+it.vid+'&t='+it.a+'s">▶ '+T('openyt')+' ('+fmt(it.a)+')</a></div>';
+  nowTxt('<b>'+esc(loc(it.film))+'</b> · '+fmt(it.a)+'–'+fmt(it.b));seen.add(it.id);const l=document.querySelector('#c-'+it.id+' .rev');if(l)l.classList.remove('hid');}
+const fmt=s=>Math.floor(s/60)+':'+String(s%60).padStart(2,'0');
 const nowTxt=html=>{$('now').innerHTML=html;};
 async function playClip(it){
-  SP.stop();clearInterval(iv);playingId=it.id;
+  SP.stop();clearInterval(iv);playingId=it.id;lastIt=it;window.__st=false;clearTimeout(wd);wd=setTimeout(()=>{if(!window.__st&&playingId===it.id)fallback();},9000);
   document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));const c=$('c-'+it.id);if(c)c.classList.add('on');
-  $('cover').hidden=true;document.querySelector('.player').classList.add('live');nowTxt('<b>'+T('playing')+'</b> · '+esc(loc(it.film))+' ('+it.year+')');
+  $('cover').hidden=true;$('cover').innerHTML='';document.querySelector('.player').classList.add('live');nowTxt('<b>'+T('playing')+'</b> · '+esc(loc(it.film))+' ('+it.year+')');
   const p=await getP();if(playingId!==it.id)return;
   p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});
   let started=false;
-  iv=setInterval(()=>{try{const t=p.getCurrentTime(),st=p.getPlayerState();if(st===1)started=true;
+  iv=setInterval(()=>{try{const t=p.getCurrentTime(),st=p.getPlayerState();if(st===1){started=true;window.__st=true;clearTimeout(wd);}
     if(started&&(t>=it.b-0.05||st===0)){p.pauseVideo();clearInterval(iv);nowTxt('<b>'+T('done')+'</b> · '+esc(loc(it.film)));
       seen.add(it.id);const l=document.querySelector('#c-'+it.id+' .rev');if(l)l.classList.remove('hid');}}catch(e){}},80);
 }

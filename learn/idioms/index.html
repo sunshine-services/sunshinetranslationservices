@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Idioms from the movies — Sunshine Translation Services</title>
+<meta name="description" content="Free study aid: famous film lines that became everyday idioms in English, Russian and Ukrainian, with examples and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14203a;--soft:#4b5873;--line:#e2e7f0;--pale:#f4f6fa;--blue:#2f69c2;--deep:#0f2552;--ok:#1f7a4d;--bad:#b3261e;--sun:#f2b632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,4.4vw,54px)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1e4b9a 0,var(--deep) 60%);color:#fff}
+.hero p{color:#d3ddf2;max-width:46em;font-size:18px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 18px}
+.lbl{font-weight:600;font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--soft);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff}
+.card .film{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:.02em}
+.card .ph{font:700 25px/1.15 "Cormorant Garamond",serif;margin:6px 0 6px}
+.card .mean{margin:0 0 10px}
+.card details{border-top:1px solid var(--line);padding-top:8px;margin-top:8px}
+.card summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue)}
+.lang{margin:10px 0 0}
+.lang .lt{font-size:12px;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--soft)}
+.lang .p{font-weight:600}
+.ex{display:flex;gap:8px;align-items:flex-start;font-size:15px;margin:4px 0}
+.ex button,.say{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:11px;cursor:pointer}
+.note{font-size:14px;color:var(--soft);margin-top:10px}
+.game{border:1px solid var(--line);border-radius:16px;padding:26px;max-width:760px;box-shadow:0 6px 24px rgba(20,40,90,.06)}
+.game .q{font-size:15px;color:var(--soft);margin:0 0 6px}
+.game .qw{font:700 32px/1.15 "Cormorant Garamond",serif;margin:0 0 18px;display:flex;gap:10px;align-items:center}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.right{border-color:var(--ok);background:#ecf7f1}
+.opts button.wrong{border-color:var(--bad);background:#fdeeee}
+.fb{margin-top:16px;min-height:24px;font-size:15.5px}
+.b{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.b[hidden]{display:none}
+.score{font-size:14px;color:var(--soft);margin-top:10px}
+footer{font-size:14px;color:var(--soft)}
+</style></head>
+<body>
+<div id="sitenav"></div><script src="/learn/sitenav.js"></script>
+<header class="band hero"><div class="wrap">
+<h1 data-u="h1">Idioms from the movies</h1>
+<p data-u="lead">Some film lines leave the screen and become everyday speech. Here are famous ones from American, Soviet and Ukrainian cinema, how each is said in English, Russian and Ukrainian, and how people really use them. Browse, then play.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="row"><span class="seg" id="mode"></span></div>
+<div class="row" id="plrow"><span class="lbl" data-u="playIn">Play in</span><span class="seg" id="pl"></span><span class="lbl" data-u="answerIn" id="anslbl">Answer in</span><span class="seg" id="al"></span></div>
+<div id="out" aria-live="polite"></div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" data-u="foot">A free study aid from Sunshine Translation Services. Each film line is quoted only as the short phrase that became an idiom; the example sentences are our own. Film titles are given so you can watch the scene yourself.</div></footer>
+<script src="/learn/speech.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.STS_ID,SP=window.STS_SPEECH,$=id=>document.getElementById(id),L3=['en','ru','uk'];
+const LN={en:'English',ru:'Русский',uk:'Українська'};
+const U={
+ en:{h1:'Idioms from the movies',lead:'Some film lines leave the screen and become everyday speech. Here are famous ones from American, Soviet and Ukrainian cinema, how each is said in English, Russian and Ukrainian, and how people really use them. Browse, then play.',playIn:'Play in',answerIn:'Answer in',foot:'A free study aid from Sunshine Translation Services. Each film line is quoted only as the short phrase that became an idiom; the example sentences are our own. Film titles are given so you can watch the scene yourself.',
+  modes:{browse:'Browse',meaning:'Game: What does it mean?',film:'Game: Which film?',match:'Game: Match across languages'},
+  ex:'Examples',qm:'What does this line mean?',qf:'Which film made this line famous?',qx:{en:'Which is the same line in English?',ru:'Which is the same line in Russian?',uk:'Which is the same line in Ukrainian?'},right:'Right!',wrong:'Not this time.',next:'Next',score:'Score',streak:'Streak',fromFilm:'From'},
+ ru:{h1:'Крылатые фразы из кино',lead:'Некоторые реплики из фильмов уходят с экрана в повседневную речь. Здесь собраны знаменитые фразы из американского, советского и украинского кино: как они звучат по-английски, по-русски и по-украински и как их употребляют на самом деле. Сначала просмотрите, потом сыграйте.',playIn:'Играть на',answerIn:'Отвечать на',foot:'Бесплатное учебное пособие от Sunshine Translation Services. Из каждого фильма приводится только короткая фраза, ставшая крылатой; примеры предложений — наши собственные. Названия фильмов даны, чтобы вы могли посмотреть сцену сами.',
+  modes:{browse:'Просмотр',meaning:'Игра: что это значит?',film:'Игра: из какого фильма?',match:'Игра: найди пару на другом языке'},
+  ex:'Примеры',qm:'Что означает эта фраза?',qf:'Какой фильм прославил эту фразу?',qx:{en:'Как эта фраза звучит по-английски?',ru:'Как эта фраза звучит по-русски?',uk:'Как эта фраза звучит по-украински?'},right:'Верно!',wrong:'Не в этот раз.',next:'Дальше',score:'Счёт',streak:'Серия',fromFilm:'Фильм'},
+ uk:{h1:'Крилаті фрази з кіно',lead:'Деякі репліки з фільмів сходять з екрана в повсякденне мовлення. Тут зібрано відомі фрази з американського, радянського й українського кіно: як вони звучать англійською, російською й українською та як їх уживають насправді. Спершу перегляньте, потім пограйте.',playIn:'Грати',answerIn:'Відповідати',foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. З кожного фільму наведено лише коротку фразу, що стала крилатою; приклади речень — наші власні. Назви фільмів подано, щоб ви могли переглянути сцену самі.',
+  modes:{browse:'Перегляд',meaning:'Гра: що це означає?',film:'Гра: з якого фільму?',match:'Гра: знайди пару іншою мовою'},
+  ex:'Приклади',qm:'Що означає ця фраза?',qf:'Який фільм прославив цю фразу?',qx:{en:'Як ця фраза звучить англійською?',ru:'Як ця фраза звучить російською?',uk:'Як ця фраза звучить українською?'},right:'Правильно!',wrong:'Цього разу ні.',next:'Далі',score:'Рахунок',streak:'Серія',fromFilm:'Фільм'}
+};
+let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
+let mode='browse',pl='en',al='ru',cur=null,answered=false,pickI=-1,good=0,tries=0,streak=0;
+const T=k=>(U[ui]||U.en)[k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pickOthers=(x,n)=>shuffle(D.filter(y=>y!==x)).slice(0,n);
+const filmLabel=x=>esc(x.film)+' ('+esc(x.year)+')';
+function bar(){
+ document.documentElement.lang=ui;document.querySelectorAll('[data-u]').forEach(n=>{const v=T(n.dataset.u);if(v)n.textContent=v;});
+ $('mode').innerHTML=Object.keys(U.en.modes).map(k=>'<button type="button" data-m="'+k+'" aria-pressed="'+(k===mode)+'">'+T('modes')[k]+'</button>').join('');
+ $('plrow').style.display=mode==='browse'?'none':'';
+ $('pl').innerHTML=L3.map(c=>'<button type="button" data-pl="'+c+'" aria-pressed="'+(c===pl)+'">'+LN[c]+'</button>').join('');
+ const showAl=mode==='match';$('anslbl').style.display=$('al').style.display=showAl?'':'none';
+ $('al').innerHTML=L3.filter(c=>c!==pl).map(c=>'<button type="button" data-al="'+c+'" aria-pressed="'+(c===al)+'">'+LN[c]+'</button>').join('');
+}
+function browse(){
+ $('out').innerHTML='<div class="cards">'+D.map(x=>{
+  const o=x.orig;
+  return '<div class="card"><div class="film">'+T('fromFilm')+': '+filmLabel(x)+'</div><div class="ph" lang="'+o+'">'+esc(x.p[o])+'</div><p class="mean">'+esc(x.m[ui]||x.m.en)+'</p>'
+   +'<details><summary>'+T('ex')+' · EN · RU · UK</summary>'+L3.map(l=>'<div class="lang" lang="'+l+'"><div class="lt">'+LN[l]+'</div><div class="ex"><button type="button" data-say="'+x.id+'|'+l+'|p" aria-label="Play">▶</button><span class="p">'+esc(x.p[l])+'</span></div>'+x.ex[l].map((s,i)=>'<div class="ex"><button type="button" data-say="'+x.id+'|'+l+'|'+i+'" aria-label="Play">▶</button><span>'+esc(s)+'</span></div>').join('')+'</div>').join('')
+   +(x.note?'<p class="note">'+esc(x.note[ui]||x.note.en)+'</p>':'')+'</details></div>';
+ }).join('')+'</div>';
+}
+function newQ(){
+ const x=D[Math.floor(Math.random()*D.length)];answered=false;pickI=-1;
+ if(mode==='meaning'){const o=pickOthers(x,2);cur={x,q:'qm',show:x.p[pl],lang:pl,opts:shuffle([x,...o]),kind:'m'};}
+ else if(mode==='film'){const o=pickOthers(x,2);cur={x,q:'qf',show:x.p[pl],lang:pl,opts:shuffle([x,...o]),kind:'f'};}
+ else {const o=pickOthers(x,3);cur={x,q:'qx',show:x.p[pl],lang:pl,opts:shuffle([x,...o]),kind:'x'};}
+ drawQ();
+}
+function optText(y){return cur.kind==='m'?esc(y.m[ui]||y.m.en):cur.kind==='f'?filmLabel(y):'<span lang="'+al+'">'+esc(y.p[al])+'</span>';}
+function drawQ(){
+ const qt=cur.kind==='x'?T('qx')[al]:T(cur.q);
+ $('out').innerHTML='<div class="game"><p class="q">'+qt+'</p><div class="qw"><button class="say" type="button" data-sayq="1" aria-label="Play">▶</button><span lang="'+cur.lang+'">'+esc(cur.show)+'</span></div><div class="opts">'+cur.opts.map((y,i)=>'<button type="button" data-o="'+i+'">'+optText(y)+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="b" id="nx" type="button" hidden>'+T('next')+' →</button><div class="score" id="sc"></div></div>';
+ if(answered)showAns();score();
+}
+function score(){$('sc').textContent=tries?T('score')+': '+good+' / '+tries+' · '+T('streak')+': '+streak:'';}
+function showAns(){const ok=cur.opts[pickI]===cur.x;
+ document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;const y=cur.opts[+b.dataset.o];if(y===cur.x)b.classList.add('right');else if(+b.dataset.o===pickI)b.classList.add('wrong');});
+ const x=cur.x;$('fb').innerHTML='<b style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?T('right'):T('wrong'))+'</b> '+filmLabel(x)+'. '+esc(x.m[ui]||x.m.en)+' <span class="note" lang="'+pl+'">'+esc(x.ex[pl][0])+'</span>';
+ $('nx').hidden=false;}
+function render(){bar();if(mode==='browse')browse();else newQ();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.m){mode=b.dataset.m;render();return;}
+ if(b.dataset.pl){pl=b.dataset.pl;if(al===pl)al=L3.find(c=>c!==pl);render();return;}
+ if(b.dataset.al){al=b.dataset.al;render();return;}
+ if(b.dataset.say){const [id,l,i]=b.dataset.say.split('|'),x=D.find(y=>y.id===id);SP.speak(l,i==='p'?x.p[l]:x.ex[l][+i]);return;}
+ if(b.dataset.sayq){SP.speak(cur.lang,cur.show);return;}
+ if(b.id==='nx'){newQ();return;}
+ if(b.dataset.o!==undefined&&!answered){answered=true;pickI=+b.dataset.o;tries++;if(cur.opts[pickI]===cur.x){good++;streak++;}else streak=0;showAns();score();}
+});
+document.addEventListener('stslang',e=>{ui=e.detail;bar();if(mode==='browse')browse();else drawQ();});
+render();
+})();
+</script>
+</body></html>

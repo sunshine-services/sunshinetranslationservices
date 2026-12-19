@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Numbers drill — Sunshine Translation Services</title>
+<meta name="description" content="Free numbers drill for interpreters: hear money amounts, dates, times, phone, case and statute numbers in English, Russian or Ukrainian, and write them down fast.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14203a;--soft:#4b5873;--line:#e2e7f0;--pale:#f4f6fa;--blue:#2f69c2;--deep:#0f2552;--ok:#1f7a4d;--bad:#b3261e}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,4.4vw,54px)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:980px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1e4b9a 0,var(--deep) 60%);color:#fff}
+.hero p{color:#d3ddf2;max-width:46em;font-size:18px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px 20px;align-items:center;margin:0 0 16px}
+.lbl{font-weight:600;font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--soft);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.card{border:1px solid var(--line);border-radius:16px;padding:24px;margin-top:10px;background:#fff;box-shadow:0 6px 24px rgba(20,40,90,.06)}
+.big{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.b{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 15px Inter,sans-serif;cursor:pointer}
+.b:hover{border-color:var(--blue);color:var(--blue)}
+.b.pri{background:var(--blue);border-color:var(--blue);color:#fff}.b.pri:hover{background:#2558a8;color:#fff}
+.b[hidden]{display:none}
+input[type=text]{flex:1 1 260px;font:600 22px Inter,sans-serif;padding:10px 14px;border:2px solid var(--line);border-radius:12px;font-variant-numeric:tabular-nums}
+input[type=text]:focus{outline:none;border-color:var(--blue)}
+.res{margin-top:18px;min-height:30px}
+.ok{color:var(--ok);font-weight:700}.no{color:var(--bad);font-weight:700}
+.ans{display:grid;grid-template-columns:110px 1fr;gap:4px 12px;margin-top:10px;font-size:17px}
+.ans div:nth-child(odd){color:var(--soft);font-size:14px;font-weight:600;padding-top:3px}
+.score{font-weight:600;color:var(--soft);font-size:15px}
+.rate{display:flex;align-items:center;gap:8px}
+.note{font-size:14px;color:var(--soft)}
+footer{font-size:14px;color:var(--soft)}
+</style></head>
+<body>
+<div id="sitenav"></div><script src="/learn/sitenav.js"></script>
+<header class="band hero"><div class="wrap">
+<h1 data-u="h1">Numbers drill</h1>
+<p data-u="lead">Numbers are where interpreters slip: amounts, dates, case and statute numbers, phone numbers. Hear one, write it down as fast as you can, then check it and see how it is said in the other two languages.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="row"><span class="lbl" data-u="hearIn">Hear it in</span><span class="seg" id="hl"></span></div>
+<div class="row"><span class="lbl" data-u="what">Numbers</span><span class="seg" id="cat"></span></div>
+<div class="row"><span class="lbl" data-u="speed">Speed</span><span class="rate"><input type="range" id="rate" min="0.8" max="1.5" step="0.05" value="1"><span id="ratev">1.00×</span></span></div>
+<div class="card">
+ <div class="big">
+  <button class="b pri" id="go" type="button"></button>
+  <button class="b" id="again" type="button" hidden></button>
+  <input type="text" id="answer" autocomplete="off" inputmode="text" aria-label="What you heard">
+  <button class="b" id="check" type="button"></button>
+ </div>
+ <p class="note" data-u="tip">Write digits as you hear them; punctuation and spaces do not matter. Press Enter to check, Enter again for the next one.</p>
+ <div class="res" id="res" aria-live="polite"></div>
+ <div class="score" id="score"></div>
+</div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" data-u="foot">A free study aid from Sunshine Translation Services. Every number is made up at random; none refers to a real case, person or account.</div></footer>
+<script src="/learn/speech.js"></script>
+<script>
+(function(){
+const SP=window.STS_SPEECH,$=id=>document.getElementById(id),R=(a,b)=>a+Math.floor(Math.random()*(b-a+1)),pick=a=>a[R(0,a.length-1)];
+const LN={en:'English',ru:'Русский',uk:'Українська'};
+const U={
+ en:{h1:'Numbers drill',lead:'Numbers are where interpreters slip: amounts, dates, case and statute numbers, phone numbers. Hear one, write it down as fast as you can, then check it and see how it is said in the other two languages.',hearIn:'Hear it in',what:'Numbers',speed:'Speed',tip:'Write digits as you hear them; punctuation and spaces do not matter. Press Enter to check, Enter again for the next one.',foot:'A free study aid from Sunshine Translation Services. Every number is made up at random; none refers to a real case, person or account.',
+  go:'▶ Next number',again:'↺ Hear it again',check:'Check',right:'Right.',wrong:'Not quite. The answer:',streak:'Streak',total:'Correct',cats:{money:'Money',date:'Dates',time:'Times',phone:'Phone numbers',law:'Case & statute numbers',big:'Large numbers & percent'},written:'Written'},
+ ru:{h1:'Тренажёр чисел',lead:'На числах переводчики ошибаются чаще всего: суммы, даты, номера дел и статей, телефоны. Прослушайте, запишите как можно быстрее, затем проверьте себя и посмотрите, как это звучит на двух других языках.',hearIn:'Слушаю на',what:'Числа',speed:'Скорость',tip:'Записывайте цифры так, как слышите; знаки препинания и пробелы не важны. Enter — проверить, ещё раз Enter — следующее.',foot:'Бесплатное учебное пособие от Sunshine Translation Services. Все числа случайные; ни одно не относится к реальному делу, человеку или счёту.',
+  go:'▶ Следующее число',again:'↺ Повторить',check:'Проверить',right:'Верно.',wrong:'Не совсем. Ответ:',streak:'Серия',total:'Верно',cats:{money:'Деньги',date:'Даты',time:'Время',phone:'Телефоны',law:'Номера дел и статей',big:'Большие числа и проценты'},written:'Запись'},
+ uk:{h1:'Тренажер чисел',lead:'На числах перекладачі помиляються найчастіше: суми, дати, номери справ і статей, телефони. Прослухайте, запишіть якомога швидше, потім перевірте себе й подивіться, як це звучить двома іншими мовами.',hearIn:'Слухаю',what:'Числа',speed:'Швидкість',tip:'Записуйте цифри так, як чуєте; розділові знаки й пробіли не важливі. Enter — перевірити, ще раз Enter — наступне.',foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Усі числа випадкові; жодне не стосується реальної справи, людини чи рахунку.',
+  go:'▶ Наступне число',again:'↺ Повторити',check:'Перевірити',right:'Правильно.',wrong:'Не зовсім. Відповідь:',streak:'Серія',total:'Правильно',cats:{money:'Гроші',date:'Дати',time:'Час',phone:'Телефони',law:'Номери справ і статей',big:'Великі числа й відсотки'},written:'Запис'}
+};
+const MON={en:['January','February','March','April','May','June','July','August','September','October','November','December'],
+ ru:['января','февраля','марта','апреля','мая','июня','июля','августа','сентября','октября','ноября','декабря'],
+ uk:['січня','лютого','березня','квітня','травня','червня','липня','серпня','вересня','жовтня','листопада','грудня']};
+// noun forms after a number: [1, 2-4, 5+]
+const pl=(n,f)=>{const a=n%100,b=n%10;return (a>=11&&a<=14)?f[2]:b===1?f[0]:(b>=2&&b<=4)?f[1]:f[2];};
+const DOL={ru:['доллар','доллара','долларов'],uk:['долар','долари','доларів']},CENT={ru:['цент','цента','центов'],uk:['цент','центи','центів']};
+const sp=n=>String(n).replace(/\B(?=(\d{3})+(?!\d))/g,'\u00a0');
+const en=n=>n.toLocaleString('en-US');
+const ord=n=>n+(n%100>=11&&n%100<=13?'th':['th','st','nd','rd'][n%10]||'th');
+const GEN={
+ money(){const d=pick([R(12,99),R(100,999),R(1000,9999),R(10000,250000)]);const c=Math.random()<.4?R(1,99):0;
+  const cs=String(c).padStart(2,'0');
+  return {digits:String(d)+(c?cs:''),en:'$'+en(d)+(c?'.'+cs:''),
+   ru:sp(d)+' '+pl(d,DOL.ru)+(c?' '+c+' '+pl(c,CENT.ru):''),uk:sp(d)+' '+pl(d,DOL.uk)+(c?' '+c+' '+pl(c,CENT.uk):''),
+   say:{en:'$'+en(d)+(c?'.'+cs:''),ru:d+' '+pl(d,DOL.ru)+(c?' '+c+' '+pl(c,CENT.ru):''),uk:d+' '+pl(d,DOL.uk)+(c?' '+c+' '+pl(c,CENT.uk):'')}};},
+ date(){const m=R(0,11),d=R(1,28),y=R(1948,2027);const mm=String(m+1).padStart(2,'0'),dd=String(d).padStart(2,'0');
+  return {digits:mm+dd+y,en:MON.en[m]+' '+ord(d)+', '+y,ru:d+' '+MON.ru[m]+' '+y+' г.',uk:d+' '+MON.uk[m]+' '+y+' р.',
+   note:{en:mm+'/'+dd+'/'+y,ru:dd+'.'+mm+'.'+y,uk:dd+'.'+mm+'.'+y},
+   say:{en:MON.en[m]+' '+ord(d)+', '+y,ru:d+' '+MON.ru[m]+' '+y+' года',uk:d+' '+MON.uk[m]+' '+y+' року'}};},
+ time(){const h=R(0,23),m=pick([0,5,10,15,20,25,30,35,40,45,50,55,R(1,59)]);const mm=String(m).padStart(2,'0');const h12=(h%12)||12,ap=h<12?'a.m.':'p.m.';
+  return {digits:(h12)+mm,alt:String(h)+mm,en:h12+':'+mm+' '+ap,ru:h+':'+mm,uk:h+':'+mm,
+   say:{en:h12+':'+mm+' '+(h<12?'A M':'P M'),ru:h+' '+pl(h,['час','часа','часов'])+' '+m+' '+pl(m,['минута','минуты','минут']),uk:h+' '+pl(h,['година','години','годин'])+' '+m+' '+pl(m,['хвилина','хвилини','хвилин'])}};},
+ phone(){const a=pick(['843','803','864','202','212','917','704']),b=String(R(200,999)),c=String(R(0,9999)).padStart(4,'0');
+  const ru=a+' '+b+'-'+c.slice(0,2)+'-'+c.slice(2);
+  return {digits:a+b+c,en:'('+a+') '+b+'-'+c,ru,uk:ru,
+   say:{en:a.split('').join(' ')+', '+b.split('').join(' ')+', '+c.split('').join(' '),ru:a.split('').join(' ')+', '+b+', '+(+c.slice(0,2))+', '+(+c.slice(2)),uk:a.split('').join(' ')+', '+b+', '+(+c.slice(0,2))+', '+(+c.slice(2))}};},
+ law(){if(Math.random()<.5){const t=R(1,63),c=R(1,40),s=R(10,990),sub=R(1,6);
+   return {digits:''+t+c+s+sub,en:'§ '+t+'-'+c+'-'+s+'('+sub+')',ru:'ст. '+t+'-'+c+'-'+s+', п. '+sub,uk:'ст. '+t+'-'+c+'-'+s+', п. '+sub,
+    say:{en:'Section '+t+', '+c+', '+s+', subsection '+sub,ru:'Статья '+t+' '+c+' '+s+', пункт '+sub,uk:'Стаття '+t+' '+c+' '+s+', пункт '+sub}};}
+  const y=R(2019,2027),n=R(100,99999),ct=R(1,46),a=R(100,999),b=R(100,99999),yy=R(19,27);
+  return {digits:a+''+b+yy,en:'No. '+a+'/'+b+'/'+yy,ru:'№ '+a+'/'+b+'/'+yy,uk:'№ '+a+'/'+b+'/'+yy,
+   say:{en:'Case number '+a+' slash '+b+' slash '+yy,ru:'Дело номер '+a+' дробь '+b+' дробь '+yy,uk:'Справа номер '+a+' дріб '+b+' дріб '+yy}};},
+ big(){if(Math.random()<.35){const p=pick([R(1,99),R(1,99)+'.'+R(1,9)]);const pr=String(p).replace('.',',');
+   return {digits:String(p).replace('.',''),en:p+'%',ru:pr+'%',uk:pr+'%',say:{en:p+' percent',ru:pr+' '+(String(p).includes('.')?'процента':pl(+p,['процент','процента','процентов'])),uk:pr+' '+(String(p).includes('.')?'відсотка':pl(+p,['відсоток','відсотки','відсотків']))}};}
+  const n=pick([R(1001,99999),R(100001,9999999),R(10000001,999999999)]);
+  return {digits:String(n),en:en(n),ru:sp(n),uk:sp(n),say:{en:en(n),ru:String(n),uk:String(n)}};}
+};
+let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
+let lang='en',cat='money',curr=null,checked=false,streak=0,good=0,tries=0;
+try{const s=JSON.parse(localStorage.getItem('sts-num')||'{}');if(s.lang)lang=s.lang;if(s.cat)cat=s.cat;if(s.rate)$('rate').value=s.rate;}catch(e){}
+const save=()=>{try{localStorage.setItem('sts-num',JSON.stringify({lang,cat,rate:$('rate').value}))}catch(e){}};
+const T=k=>(U[ui]||U.en)[k];
+function draw(){
+ document.documentElement.lang=ui;
+ document.querySelectorAll('[data-u]').forEach(n=>{const v=T(n.dataset.u);if(v)n.textContent=v;});
+ $('hl').innerHTML=Object.keys(LN).map(c=>'<button type="button" data-l="'+c+'" aria-pressed="'+(c===lang)+'">'+LN[c]+'</button>').join('');
+ $('cat').innerHTML=Object.keys(GEN).map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+(c===cat)+'">'+T('cats')[c]+'</button>').join('');
+ $('go').textContent=T('go');$('again').textContent=T('again');$('check').textContent=T('check');
+ $('ratev').textContent=(+$('rate').value).toFixed(2)+'×';
+ $('score').textContent=tries?T('total')+': '+good+'/'+tries+' · '+T('streak')+': '+streak:'';
+ if(curr&&checked)showAns();
+}
+function say(){if(curr)SP.speak(lang,curr.say[lang],{rate:+$('rate').value});}
+function next(){curr=GEN[cat]();checked=false;$('answer').value='';$('res').innerHTML='';$('again').hidden=false;say();$('answer').focus();}
+function showAns(ok){
+ const rows=['en','ru','uk'].map(c=>'<div>'+LN[c]+'</div><div lang="'+c+'">'+curr[c]+(curr.note?' <span class="note">('+curr.note[c]+')</span>':'')+'</div>').join('');
+ const head=ok===undefined?$('res').dataset.head||'':(ok?'<span class="ok">'+T('right')+'</span>':'<span class="no">'+T('wrong')+'</span>');
+ $('res').dataset.head=head;$('res').innerHTML=head+'<div class="ans">'+rows+'</div>';
+}
+function check(){
+ if(!curr)return;if(checked){next();return;}
+ const a=$('answer').value.replace(/\D/g,'');const ok=a===curr.digits||(curr.alt&&a===curr.alt)||(cat==='date'&&lang!=='en'&&a===curr.digits.slice(2,4)+curr.digits.slice(0,2)+curr.digits.slice(4));
+ checked=true;tries++;if(ok){good++;streak++;}else streak=0;
+ showAns(ok);draw();
+}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.l){lang=b.dataset.l;save();draw();if(curr){checked=false;$('res').innerHTML='';say();}return;}
+ if(b.dataset.c){cat=b.dataset.c;save();draw();next();return;}
+ if(b.id==='go')next();else if(b.id==='again')say();else if(b.id==='check')check();});
+$('answer').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();if(!curr)next();else check();}});
+$('rate').addEventListener('input',()=>{$('ratev').textContent=(+$('rate').value).toFixed(2)+'×';save();});
+document.addEventListener('stslang',e=>{ui=e.detail;draw();});
+draw();
+})();
+</script>
+</body></html>

@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cartoon catchphrases — Sunshine Translation Services</title>
+<meta name="description" content="Free study aid: famous lines from classic cartoons that everyone still quotes, played from the clip, with English and Ukrainian renderings, everyday use and games.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14203a;--soft:#4b5873;--line:#e2e7f0;--pale:#f4f6fa;--blue:#2f69c2;--deep:#0f2552;--ok:#1f7a4d;--bad:#b3261e;--sun:#f2b632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,4.4vw,54px)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#c2512f 0,#5a1f3d 55%,var(--deep) 100%);color:#fff}
+.hero p{color:#f4dfe0;max-width:46em;font-size:18px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 18px}
+.lbl{font-weight:600;font-size:14px;color:var(--soft)}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--soft);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 420px;gap:24px;align-items:start}
+.player{position:sticky;top:76px;background:#0b1a2e;border-radius:14px;padding:10px;color:#eef2fb;box-shadow:0 10px 30px rgba(10,20,50,.25)}
+.ytbox{position:relative;aspect-ratio:16/9;background:#000;border-radius:9px;overflow:hidden}
+.ytbox iframe,.ytbox>div{width:100%;height:100%;border:0}
+.ytbox .cover{position:absolute;inset:0;display:grid;place-items:center;text-align:center;padding:18px;background:linear-gradient(160deg,#5a1f3d,#0f2552);font:700 22px/1.3 "Cormorant Garamond",serif}
+.ytbox .cover[hidden]{display:none}
+.now{min-height:46px;margin-top:8px;font-size:14px}.now b{color:var(--sun)}
+.cards{display:grid;gap:16px}
+.card{border:1px solid var(--line);border-radius:16px;padding:18px 20px;background:#fff;scroll-margin-top:80px}
+.card.on{border-color:var(--blue);box-shadow:0 0 0 3px rgba(47,105,194,.12)}
+.card .film{font-size:13px;color:var(--soft);font-weight:600;letter-spacing:.02em}
+.card .ln{font:700 26px/1.2 "Cormorant Garamond",serif;margin:8px 0 4px}
+.rev.hid .ln,.rev.hid .who,.rev.hid .tr span,.rev.hid summary{color:transparent;text-shadow:0 0 12px rgba(20,32,58,.5);user-select:none}.rev.hid button,.rev.hid details{pointer-events:none}.rev.hid .say{opacity:.35}
+.card .who{font-size:14px;color:var(--soft);margin-bottom:8px}
+.pbtn{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 16px;border-radius:999px;border:0;background:var(--blue);color:#fff;font:600 14.5px Inter,sans-serif;cursor:pointer}
+.pbtn.ghost{background:#fff;color:var(--blue);border:1px solid var(--blue)}
+.ctls{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 4px}
+.tr{display:flex;gap:10px;align-items:flex-start;margin:8px 0 0}
+.tr .lt{flex:none;width:30px;font-size:12px;font-weight:700;color:var(--soft);padding-top:4px}
+.say{flex:none;width:28px;height:28px;border-radius:50%;border:0;background:var(--blue);color:#fff;font-size:11px;cursor:pointer}
+.card details{border-top:1px solid var(--line);padding-top:8px;margin-top:12px}
+.card summary{cursor:pointer;font-weight:600;font-size:14px;color:var(--blue)}
+.card .use{font-style:italic;margin:6px 0}
+.card .side{font-size:14.5px;color:var(--soft);background:var(--pale);border-radius:10px;padding:10px 12px;margin-top:8px}
+.game{border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 6px 24px rgba(20,40,90,.06)}
+.game .q{font-size:15px;color:var(--soft);margin:0 0 6px}
+.game .qw{font:700 30px/1.15 "Cormorant Garamond",serif;margin:0 0 14px}
+.opts{display:grid;gap:10px;margin-top:14px}
+.opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.right{border-color:var(--ok);background:#ecf7f1}
+.opts button.wrong{border-color:var(--bad);background:#fdeeee}
+.fb{margin-top:14px;min-height:24px;font-size:15.5px}
+.b{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.b[hidden]{display:none}
+.score{font-size:14px;color:var(--soft);margin-top:10px}
+footer{font-size:14px;color:var(--soft)}
+@media(max-width:900px){.layout{grid-template-columns:1fr}.player:not(.live){display:none}.player{position:fixed;left:8px;right:8px;bottom:8px;top:auto;z-index:20;max-width:460px;margin:auto}main.band{padding-bottom:330px}}
+</style></head>
+<body>
+<div id="sitenav"></div><script src="/learn/sitenav.js"></script>
+<header class="band hero"><div class="wrap">
+<h1 data-u="h1">Cartoon catchphrases</h1>
+<p data-u="lead">Lines from classic cartoons that grown-ups still quote every day. Hear each one from the clip itself, see how it comes across in English and Ukrainian, and learn when people actually say it. Then play.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="row"><span class="seg" id="mode"></span></div>
+<div class="layout"><div id="out" aria-live="polite"></div>
+<aside class="player" aria-label="Player"><div class="ytbox"><div id="yt"></div><div class="cover" id="cover" data-u="cover">Press ▶ on any card</div></div><div class="now" id="now"></div></aside></div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" data-u="foot">A free study aid from Sunshine Translation Services. Clips play from their public sources on YouTube; each card quotes only one short line, and the renderings, examples and notes are our own.</div></footer>
+<script src="/learn/speech.js"></script>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.STS_CT,W=window.STS_CT_WHO,SP=window.STS_SPEECH,$=id=>document.getElementById(id);
+const U={
+ en:{h1:'Cartoon catchphrases',lead:'Lines from classic cartoons that grown-ups still quote every day. Hear each one from the clip itself, see how it comes across in English and Ukrainian, and learn when people actually say it. Then play.',cover:'Press ▶ on any card',
+  foot:'A free study aid from Sunshine Translation Services. Clips play from their public sources on YouTube; each card quotes only one short line, and the renderings, examples and notes are our own.',
+  modes:{watch:'Watch',who:'Game: Who said it?',mean:'Game: What does it mean?',say:'Game: Say it in English'},
+  play:'Play the clip',again:'Again',show:'Show the line',more:'When people say it',src:'source on YouTube',
+  qwho:'Play the clip. Who says this line?',qmean:'What do people mean when they quote this?',qsay:'Which is the best English rendering?',
+  right:'Right!',wrong:'Not this time.',next:'Next',score:'Score',streak:'Streak',playing:'Playing',done:'Done',said:'said by'},
+ ru:{h1:'Крылатые фразы из мультфильмов',lead:'Фразы из классических мультфильмов, которые взрослые цитируют каждый день. Послушайте каждую прямо из мультфильма, посмотрите, как она звучит по-английски и по-украински, и узнайте, когда её говорят на самом деле. А потом сыграйте.',cover:'Нажмите ▶ на любой карточке',
+  foot:'Бесплатное учебное пособие от Sunshine Translation Services. Фрагменты воспроизводятся из открытых источников на YouTube; на каждой карточке приводится только одна короткая фраза, а переводы, примеры и заметки — наши.',
+  modes:{watch:'Смотреть',who:'Игра: кто это сказал?',mean:'Игра: что это значит?',say:'Игра: скажи по-английски'},
+  play:'Смотреть фрагмент',again:'Ещё раз',show:'Показать фразу',more:'Когда это говорят',src:'источник на YouTube',
+  qwho:'Посмотрите фрагмент. Кто говорит эту фразу?',qmean:'Что имеют в виду, когда цитируют эту фразу?',qsay:'Какой английский вариант лучше?',
+  right:'Верно!',wrong:'Не в этот раз.',next:'Дальше',score:'Счёт',streak:'Серия',playing:'Играет',done:'Готово',said:'говорит'},
+ uk:{h1:'Крилаті фрази з мультфільмів',lead:'Фрази з класичних мультфільмів, які дорослі цитують щодня. Послухайте кожну просто з мультфільму, подивіться, як вона звучить англійською та українською, і дізнайтеся, коли її кажуть насправді. А потім пограйте.',cover:'Натисніть ▶ на будь-якій картці',
+  foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Фрагменти відтворюються з відкритих джерел на YouTube; на кожній картці наведено лише одну коротку фразу, а переклади, приклади й нотатки — наші.',
+  modes:{watch:'Дивитися',who:'Гра: хто це сказав?',mean:'Гра: що це означає?',say:'Гра: скажи англійською'},
+  play:'Дивитися фрагмент',again:'Ще раз',show:'Показати фразу',more:'Коли це кажуть',src:'джерело на YouTube',
+  qwho:'Перегляньте фрагмент. Хто каже цю фразу?',qmean:'Що мають на увазі, коли цитують цю фразу?',qsay:'Який англійський варіант найкращий?',
+  right:'Правильно!',wrong:'Цього разу ні.',next:'Далі',score:'Рахунок',streak:'Серія',playing:'Грає',done:'Готово',said:'каже'}
+};
+let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
+const T=k=>(U[ui]||U.en)[k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const loc=o=>o[ui]||o.en;
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+let mode='watch',cur=null,answered=false,good=0,tries=0,streak=0,last=-1;
+const seen=new Set();
+// ---------- YouTube player: plays one moment, stops at its end
+let P=null,ready;const yp=new Promise(r=>ready=r);
+window.onYouTubeIframeAPIReady=()=>ready();
+const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+const getP=async()=>{await yp;if(P)return P;await new Promise(r=>{P=new YT.Player('yt',{width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r()}});});return P;};
+let iv=null,playingId=null;
+const nowTxt=html=>{$('now').innerHTML=html;};
+async function playClip(it){
+  SP.stop();clearInterval(iv);playingId=it.id;
+  document.querySelectorAll('.card.on').forEach(c=>c.classList.remove('on'));const c=$('c-'+it.id);if(c)c.classList.add('on');
+  $('cover').hidden=true;document.querySelector('.player').classList.add('live');nowTxt('<b>'+T('playing')+'</b> · '+esc(loc(it.film))+' ('+it.year+')');
+  const p=await getP();if(playingId!==it.id)return;
+  p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});
+  let started=false;
+  iv=setInterval(()=>{try{const t=p.getCurrentTime(),st=p.getPlayerState();if(st===1)started=true;
+    if(started&&(t>=it.b-0.05||st===0)){p.pauseVideo();clearInterval(iv);nowTxt('<b>'+T('done')+'</b> · '+esc(loc(it.film)));
+      seen.add(it.id);const l=document.querySelector('#c-'+it.id+' .rev');if(l)l.classList.remove('hid');}}catch(e){}},80);
+}
+const stopClip=()=>{clearInterval(iv);playingId=null;try{P&&P.pauseVideo();}catch(e){}};
+// ---------- shared bits
+const sayBtn=(lang,text)=>'<button class="say" type="button" data-say="'+lang+'" data-t="'+esc(text)+'" aria-label="'+SP.NAME[lang]+'">▶</button>';
+function card(it){
+  return '<article class="card" id="c-'+it.id+'"><div class="film">'+esc(loc(it.film))+' · '+it.year+' · <a href="https://www.youtube.com/watch?v='+it.vid+'&t='+it.a+'s">'+T('src')+'</a></div>'+
+   '<div class="ctls"><button class="pbtn" type="button" data-play="'+it.id+'">▶ '+T('play')+'</button><button class="pbtn ghost" type="button" data-show="'+it.id+'">'+T('show')+'</button></div>'+
+   '<div class="rev'+(seen.has(it.id)?'':' hid')+'"><div class="ln" lang="ru">«'+esc(it.line)+'»</div><div class="who">'+T('said')+': '+esc(loc(W[it.who]))+'</div>'+
+   '<div class="tr"><span class="lt">RU</span>'+sayBtn('ru',it.line)+'<span lang="ru">'+esc(it.line)+'</span></div>'+
+   '<div class="tr"><span class="lt">EN</span>'+sayBtn('en',it.r.en)+'<span lang="en">'+esc(it.r.en)+'</span></div>'+
+   '<div class="tr"><span class="lt">UA</span>'+sayBtn('uk',it.r.uk)+'<span lang="uk">'+esc(it.r.uk)+'</span></div>'+
+   '<details><summary>'+T('more')+'</summary><p>'+esc(loc(it.m))+'</p><p class="use">'+esc(loc(it.use))+'</p><div class="side">'+esc(loc(it.side))+'</div></details></article>';
+}
+function drawWatch(){$('out').innerHTML='<div class="cards">'+D.map(card).join('')+'</div>';}
+// ---------- games
+function newQ(){
+  let i;do{i=Math.floor(Math.random()*D.length);}while(D.length>1&&i===last);last=i;cur=D[i];answered=false;
+  let opts;
+  if(mode==='who'){const whos=[...new Set(D.map(d=>d.who))].filter(w=>w!==cur.who);opts=shuffle([cur.who,...shuffle(whos).slice(0,3)]).map(w=>({k:w,t:loc(W[w])}));}
+  else if(mode==='mean'){opts=shuffle([cur,...shuffle(D.filter(d=>d!==cur)).slice(0,3)]).map(d=>({k:d.id,t:loc(d.m)}));}
+  else{opts=shuffle([cur,...shuffle(D.filter(d=>d!==cur)).slice(0,3)]).map(d=>({k:d.id,t:d.r.en}));}
+  cur.opts=opts;drawQ();
+  if(mode==='who')playClip(cur);
+}
+function drawQ(){
+  const it=cur,q=mode==='who'?T('qwho'):mode==='mean'?T('qmean'):T('qsay');
+  const lineShown=mode!=='who'||answered;
+  $('out').innerHTML='<div class="game"><p class="q">'+q+'</p><div class="qw" lang="ru">'+(lineShown?'«'+esc(it.line)+'»':'…')+'</div>'+
+   '<div class="ctls"><button class="pbtn ghost" type="button" data-play="'+it.id+'">▶ '+T('again')+'</button>'+(lineShown?sayBtn('ru',it.line):'')+'</div>'+
+   '<div class="opts">'+it.opts.map(o=>'<button type="button" data-k="'+esc(o.k)+'">'+esc(o.t)+'</button>').join('')+'</div>'+
+   '<div class="fb" id="fb"></div><button class="b" type="button" id="nx" hidden>'+T('next')+' →</button>'+
+   '<div class="score">'+T('score')+': '+good+' / '+tries+' · '+T('streak')+': '+streak+'</div></div>';
+  if(answered)mark();
+}
+const key=()=>mode==='who'?cur.who:cur.id;
+function mark(){
+  document.querySelectorAll('.opts button').forEach(b=>{b.disabled=true;if(b.dataset.k===key())b.classList.add('right');else if(b.dataset.k===cur.pick)b.classList.add('wrong');});
+  const ok=cur.pick===key();
+  $('fb').innerHTML='<b style="color:var('+(ok?'--ok':'--bad')+')">'+(ok?T('right'):T('wrong'))+'</b> «'+esc(cur.line)+'» — '+esc(loc(W[cur.who]))+', '+esc(loc(cur.film))+'. <span lang="en">'+esc(cur.r.en)+'</span><div class="side" style="font-size:14.5px;color:var(--soft);background:var(--pale);border-radius:10px;padding:10px 12px;margin-top:8px">'+esc(loc(cur.side))+'</div>';
+  $('nx').hidden=false;
+}
+function answer(k){if(answered)return;answered=true;cur.pick=k;tries++;if(k===key()){good++;streak++;}else streak=0;drawQ();}
+// ---------- modes + events
+function drawModes(){$('mode').innerHTML=Object.keys(T('modes')).map(m=>'<button type="button" data-m="'+m+'" aria-pressed="'+(m===mode)+'">'+T('modes')[m]+'</button>').join('');}
+function render(){drawModes();if(mode==='watch')drawWatch();else if(cur&&cur.opts&&cur.mode===mode)drawQ();else{newQ();cur.mode=mode;}}
+document.addEventListener('click',e=>{
+  const m=e.target.closest('[data-m]');if(m){mode=m.dataset.m;cur=null;stopClip();SP.stop();render();return;}
+  const p=e.target.closest('[data-play]');if(p){playClip(D.find(d=>d.id===p.dataset.play));return;}
+  const s=e.target.closest('[data-show]');if(s){const l=document.querySelector('#c-'+s.dataset.show+' .rev');if(l)l.classList.remove('hid');seen.add(s.dataset.show);return;}
+  const v=e.target.closest('[data-say]');if(v){stopClip();SP.speak(v.dataset.say,v.dataset.t);return;}
+  const o=e.target.closest('.opts button');if(o){answer(o.dataset.k);return;}
+  if(e.target.id==='nx'){newQ();cur.mode=mode;}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'){stopClip();SP.stop();}});
+function applyUI(){document.querySelectorAll('[data-u]').forEach(el=>{const v=T(el.dataset.u);if(typeof v==='string')el.textContent=v;});document.title=T('h1')+' — Sunshine Translation Services';render();}
+document.addEventListener('stslang',e=>{ui=e.detail||'en';applyUI();});
+applyUI();
+})();
+</script>
+</body></html>

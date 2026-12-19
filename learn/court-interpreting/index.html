@@ -125,8 +125,8 @@ const setCtl=(ctl,st)=>{ctl.classList.toggle('on',st==='playing');ctl.classList.
 const finish=()=>{if(!cur)return;clearInterval(cur.iv);setCtl(cur.ctl,null);lit(null);now('Done',cur.txt||'');cur=null;onEnded=null;};
 const stopAll=()=>{if(cur){if(cur.kind==='yt'){try{P.pauseVideo();}catch(e){}}clearInterval(cur.iv);setCtl(cur.ctl,null);}try{speechSynthesis.cancel();}catch(e){}cur=null;onEnded=null;lit(null);big(false);now('Stopped','');};
 const info=ctl=>{const d=ctl.dataset;if(d.kind==='say')return {kind:'tts',lang:d.lang,text:d.text,label:LBL[d.lang]};
- const seg=ctl.closest('.seg');const l=L.find(x=>x.id===seg.dataset.l);const c=seg.dataset.c==='R'?{vid:l.compare.vid,segs:l.compare.segs,lang:'ru'}:{vid:l.drills[+seg.dataset.c].vid,segs:l.drills[+seg.dataset.c].segs,lang:'en'};
- const [a,b,o,t,uk]=c.segs[+seg.dataset.s];const en=c.lang==='en'?o:t,ru=c.lang==='en'?t:o;
+ const seg=ctl.closest('.seg');const l=L.find(x=>x.id===seg.dataset.l);const c=seg.dataset.c==='R'?{vid:l.compare.vid,segs:l.compare.segs,lang:'ru'}:seg.dataset.c==='U'?{vid:l.compare_uk.vid,segs:l.compare_uk.segs,lang:'uk'}:{vid:l.drills[+seg.dataset.c].vid,segs:l.drills[+seg.dataset.c].segs,lang:'en'};
+ const [a,b,o,t,uk0]=c.segs[+seg.dataset.s];const en=c.lang==='en'?o:t,ru=c.lang==='en'?t:c.lang==='uk'?uk0:o,uk=c.lang==='uk'?o:uk0;
  if(d.kind==='o')return {kind:'yt',vid:c.vid,a,b,text:o,label:'Original · '+fmt(a)+'–'+fmt(b),ln:ctl.closest('.ln')};
  return {kind:'tts',lang:d.kind,text:d.kind==='en'?en:d.kind==='uk'?uk:ru,label:LBL[d.kind],ln:ctl.closest('.ln')};};
 const speakFrom=(me,off)=>{const full=clean(me.txt);me.tok=(me.tok||0)+1;const tok=me.tok;me.pos=off;
@@ -148,12 +148,14 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
 // ---------- render
 const ctl=(lab,kind,extra='')=>'<span class="ctl" data-kind="'+kind+'" '+extra+'><span class="lab">'+lab+'</span>'+(kind==='o'?'<button class="ic p" type="button" data-act="play" aria-label="Play original from the start">▶</button>':'<button class="ic p" type="button" data-act="toggle" aria-label="Play">▶</button><button class="ic z" type="button" data-act="restart" aria-label="Start over">↺</button>')+'</span>';
 const say=(lang,text,lab)=>ctl(lab||({en:'EN',ru:'RU',uk:'UA'}[lang]),'say','data-lang="'+lang+'" data-text="'+esc(text)+'"');
-const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='en'?o:t,ru=origLang==='en'?t:o;
+const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='en'?o:t,ru=origLang==='en'?t:origLang==='uk'?sg[4]:o;
  return '<div class="seg" data-rid="'+lid+'-'+ci+'-'+si+'" data-l="'+lid+'" data-c="'+ci+'" data-s="'+si+'"><div class="hd"><span>Segment '+(si+1)+' · '+fmt(a)+'–'+fmt(b)+'</span>'+'</div>'+
  '<div class="ln" data-k="o">'+ctl('Original','o')+'<div class="t" lang="'+origLang+'">'+esc(o)+'</div></div>'+
  '<div class="ln" data-k="en">'+ctl('English','en')+'<div class="t" lang="en">'+esc(en)+'</div></div>'+
  '<div class="ln" data-k="ru">'+ctl('Русский','ru')+'<div class="t" lang="ru">'+esc(ru)+'</div></div>'+
- (sg[4]?'<div class="ln" data-k="uk">'+ctl('Українська','uk')+'<div class="t" lang="uk">'+esc(sg[4])+'</div></div>':'')+'</div>';};
+ (sg[4]&&origLang!=='uk'?'<div class="ln" data-k="uk">'+ctl('Українська','uk')+'<div class="t" lang="uk">'+esc(sg[4])+'</div></div>':'')+'</div>';};
+const compU=l=>{const cp=l.compare_uk;return '<div class="clip"><h3>Ukrainian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'U',si,sg,'uk')).join('')+'</div>'+
+ '<div class="pts">'+cp.points.map(p=>'<div class="pt"><h3>'+esc(p[0])+'</h3>'+esc(p[1])+'<div style="margin-top:6px">'+say('en',p[0]+'. '+p[1],'Listen')+'</div></div>').join('')+'</div>';};
 const html=L.map(l=>{
  if(l.upcoming)return '<section class="lesson up" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+' · coming next</div><h1>'+esc(l.title)+'</h1><p class="intro">'+esc(l.intro)+'</p></div></div></section>';
  const clips=l.drills.map((c,ci)=>'<div class="clip"><h3>US clip '+c.clip+' · '+esc(c.speaker)+'</h3><div class="meta">'+esc(c.court)+' · '+esc(c.note)+' · <a href="https://www.youtube.com/watch?v='+c.vid+'">source on YouTube</a></div>'+
@@ -167,9 +169,9 @@ const html=L.map(l=>{
  const sight=l.sight.map((x,xi)=>{const ml=x.dir.startsWith('EN')?'ru':'en';return '<div class="sight" data-rid="'+l.id+'-x'+xi+'"><h3>'+esc(x.dir)+' · '+esc(x.title)+'</h3><div class="src" lang="'+(ml==='ru'?'en':'ru')+'">'+esc(x.src)+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b d" type="button" data-act="timer" data-sec="120">Start 2-minute timer</button><span class="timer" aria-live="polite"></span><button class="b s" type="button" data-act="model">Show model translation</button>'+say(ml,x.model,x.model_uk?'Model RU':'Model')+(x.model_uk?say('uk',x.model_uk,'Model UA'):'')+'</div><div class="model" hidden lang="'+ml+'">'+esc(x.model)+'</div>'+(x.model_uk?'<div class="model" hidden lang="uk">'+esc(x.model_uk)+'</div>':'')+'</div>';}).join('');
  return '<section class="lesson" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+'</div><h1>'+esc(l.title)+'</h1><div class="kicker" style="font-weight:400">'+esc(l.subtitle)+'</div>'+
   '<div class="focus">'+Object.entries(l.focus).map(([k,v])=>'<span>'+esc(k)+' '+'●'.repeat(v)+'</span>').join('')+'</div><p class="intro">'+esc(l.intro)+'</p>'+
-  '<h2>Drill: US courts</h2><p class="note">Judges and lawyers: render English → Russian. Original: ▶ plays the segment from its start and stops at its end. Voice: ▶ plays and turns into ⏸ to pause; ↺ starts the line over at any time. The real audio rules; the English text is our cleaned-up reading of auto-captions, names left out.</p>'+clips+
+  '<h2>Drill: US courts</h2><p class="note">Judges and lawyers: render English → Russian or Ukrainian. Original: ▶ plays the segment from its start and stops at its end. Voice: ▶ plays and turns into ⏸ to pause; ↺ starts the line over at any time. The real audio rules; the English text is our cleaned-up reading of auto-captions, names left out.</p>'+clips+
   '<h2>Vocabulary</h2>'+voc+'<h2>The Russian court: same moment, different system</h2><p class="note">Russian → English practice, and what differs.</p>'+comp+
-  '<h2>Word choices and why</h2>'+why+'<h2>Where the words come from</h2>'+ety+'<h2>Sight translation</h2>'+sight+'</div></div></section>';
+  (l.compare_uk?'<h2>The Ukrainian court: same moment, different system</h2><p class="note">Ukrainian → English practice, and what differs. Everyday cases from the courts’ own broadcasts; the Ukrainian text is our cleaned-up reading of auto-captions, names left out.</p>'+compU(l):'')+'<h2>Word choices and why</h2>'+why+'<h2>Where the words come from</h2>'+ety+'<h2>Sight translation</h2>'+sight+'</div></div></section>';
 }).join('');
 $('lessons').innerHTML=html;
 $('lessonnav').innerHTML=L.map(l=>'<a href="#'+l.id+'">'+l.id+(l.upcoming?' (next)':'')+'</a>').join(' · ');

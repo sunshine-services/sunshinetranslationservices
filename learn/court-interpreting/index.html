@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Court interpreting practice — Sunshine Translation Services</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=PT+Sans:wght@400;700&family=PT+Serif:wght@700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: an interpreter's workbook, calm and exact
+   IDEA: a bench book: one lesson per spread, the player clipped to the page
+   PICTURE: the real courtroom video beside stacked lines: original, English, Russian
+   COLOUR and TYPE: courtroom green, white paper, amber for what is playing; PT Serif/PT Sans (made for Cyrillic)
+   LAYOUT: settings bar, then lessons one per screen, scrolling down */
+:root{--bg:#fff;--ink:#13201c;--muted:#53675f;--green:#10372d;--pale:#eaf3ef;--line:#d3e0da;--amber:#f2b33d;--amberpale:#fff3d6}
+*{box-sizing:border-box;min-width:0}
+html{scroll-snap-type:y proximity;scroll-padding-top:64px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "PT Sans",Arial,sans-serif}
+h1,h2,h3{font-family:"PT Serif",Georgia,serif;line-height:1.12;margin:0 0 .4em;text-wrap:balance}
+h1{font-size:clamp(32px,4.4vw,46px)}h2{font-size:24px;margin-top:28px}h3{font-size:18px;margin:0 0 4px}
+.bar{position:sticky;top:0;z-index:20;background:var(--green);color:#eef6f2;display:flex;flex-wrap:wrap;gap:8px 18px;align-items:center;padding:10px max(3vw,14px);font-size:14px}
+.bar b{font-family:"PT Serif",serif;font-size:16px;margin-right:8px}
+.bar select,.bar input{font:inherit;font-size:14px;padding:4px;border-radius:5px;border:0;max-width:190px}
+.bar a{color:var(--amber)}
+.lesson{scroll-snap-align:start;min-height:100vh;padding:28px max(3vw,14px) 56px;border-bottom:8px solid var(--green)}
+.lesson.up{background:var(--pale);min-height:60vh}
+.wrap{max-width:1300px;margin:0 auto}
+.kicker{color:var(--muted);font-weight:700;margin-bottom:4px}
+.focus{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0 10px}
+.focus span{background:var(--pale);border-radius:14px;padding:2px 10px;font-size:13px;font-weight:700;color:var(--green)}
+.intro{max-width:75ch}
+.grid{max-width:calc(100vw - 580px)}.lesson .wrap{margin:0}
+.player{position:fixed;right:16px;top:50%;transform:translateY(-50%);width:460px;z-index:15;background:#0b1a16;border-radius:12px;padding:10px;color:#eef6f2;box-shadow:0 10px 30px rgba(0,0,0,.3)}
+.player .ytbox{position:relative;aspect-ratio:16/9;background:#000;border-radius:8px;overflow:hidden}
+.player .ytbox iframe,.player .ytbox>div:first-child{width:100%;height:100%;border:0}
+.player .big{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;padding:16px 20px;background:#10372d;overflow:auto}
+.player .big[hidden]{display:none}
+.player .big .lbl{color:var(--amber);font-size:13px;font-weight:700;margin-bottom:6px}
+.player .big .txt{font:700 clamp(18px,1.9vw,24px)/1.35 "PT Sans",sans-serif;color:#fff}
+.player .now{min-height:56px;margin-top:8px}
+.player .now .lbl{color:var(--amber);font-size:12px;font-weight:700}
+.player .now .txt{font-weight:700;font-size:17px;line-height:1.35}
+@media(max-width:1000px){.grid{max-width:none;padding-bottom:300px}.player{top:auto;bottom:8px;transform:none;left:8px;right:8px;width:auto;max-width:520px;margin:0 auto}}
+.ctl{display:inline-flex;gap:3px;align-items:center;white-space:nowrap}
+.ctl .lab{font-size:12px;font-weight:700;color:var(--muted);margin-right:3px;min-width:58px}
+.ic{width:34px;height:34px;border-radius:50%;border:0;cursor:pointer;font-size:14px;display:inline-flex;align-items:center;justify-content:center}
+.ic.p{background:#10372d;color:#fff}.ic.z{background:#dceee6;color:#10372d}.ic.x{background:#f0d9d4;color:#5a1d10}
+.ic:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.ctl.on .ic.p,.ctl.paused .ic.p{background:var(--amber);color:#2a1d00}
+.clip{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:14px 0}
+.clip .meta{color:var(--muted);font-size:14px;margin-bottom:6px}
+.seg{border-top:1px solid var(--line);padding:10px 0}
+.seg .hd{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--muted);font-weight:700}
+.ln{display:grid;grid-template-columns:170px minmax(0,1fr);gap:10px;align-items:start;padding:4px 6px;border-radius:6px}
+.ln.on{background:var(--amberpale)}
+.ln .t.hid{filter:blur(5px)}
+button{font:inherit}
+.b{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:3px 10px;border-radius:17px;border:0;cursor:pointer;font-size:13px;font-weight:700;white-space:nowrap}
+.b.o{background:#10372d;color:#fff}.b.e{background:#dceee6;color:#10372d}.b.r{background:#f2dfb0;color:#3b2a00}.b.d{background:var(--amber);color:#2a1d00}.b.s{background:#fff;color:#10372d;border:1px solid var(--line)}
+.b:focus-visible{outline:3px solid var(--amber);outline-offset:2px}
+.b.on{box-shadow:0 0 0 3px var(--amber)}
+table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:top;padding:7px 8px;border-bottom:1px solid var(--line)}
+.vocab td:last-child{white-space:nowrap;width:1%}
+.pts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:12px}
+.pt{background:var(--pale);border-radius:10px;padding:12px 14px}
+.why{display:grid;gap:12px}
+.why .w{border-left:4px solid var(--green);padding:4px 12px}
+.why .w .ru{color:var(--muted)}
+.sight{border:1px solid var(--line);border-radius:10px;padding:12px 14px;margin:12px 0}
+.sight .src{font-size:18px;line-height:1.6;background:#fbfdfc;border-radius:8px;padding:10px 12px}
+.sight .model{margin-top:8px;padding:10px 12px;background:var(--pale);border-radius:8px}
+.timer{font:700 28px/1 "PT Sans",sans-serif;margin-left:6px}
+.note{color:var(--muted);font-size:13px}
+.td{border:0;background:none;cursor:pointer;font-size:16px;opacity:.55;padding:2px 6px;border-radius:6px;min-height:30px}.td:hover{opacity:1;background:#f0d9d4}
+.gone{display:none!important}
+</style>
+</head>
+<body>
+<div class="bar">
+ <a href="/learn/" style="color:inherit;text-decoration:none">← Learning tools</a> <b>Court interpreting practice</b>
+ <label>English voice <select id="ven"></select></label>
+ <label>Russian voice <select id="vru"></select></label>
+ <label>Speed <input id="rate" type="range" min="0.7" max="1.3" step="0.05" value="1"></label>
+ <label><input id="hide" type="checkbox"> Hide text until heard</label>
+ <button class="b s" id="stop" type="button">■ Stop (Esc)</button>
+ <span id="lessonnav"></span>
+ <span id="removed"></span>
+</div>
+<main id="lessons"></main><p style="max-width:1240px;margin:0 auto 40px;padding:0 max(5vw,16px);font-size:14px;color:var(--muted)">A free study aid from Sunshine Translation Services. Clips play from their public sources on YouTube; the English and Russian renderings are ours, written for practice, not certified translations. Voices come from your own browser.</p>
+<aside class="player" aria-label="Player"><div class="ytbox"><div id="yt-main"></div><div class="big" id="big" hidden><div class="lbl" id="bigl"></div><div class="txt" id="bigt"></div></div></div><div class="now" id="now-main"><div class="lbl">Ready</div><div class="txt">Press any ▶.</div></div></aside>
+<script src="lessons.js"></script>
+<script>
+{
+const L=window.CVP_LESSONS||[];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+const $=id=>document.getElementById(id);
+// ---------- settings
+const S={en:'',ru:'',rate:1,hide:false};
+try{Object.assign(S,JSON.parse(localStorage.getItem('cvp-lessons')||'{}'));}catch(e){}
+const save=()=>{try{localStorage.setItem('cvp-lessons',JSON.stringify(S));}catch(e){}};
+$('rate').value=S.rate;$('hide').checked=S.hide;
+$('rate').addEventListener('change',()=>{S.rate=Number($('rate').value);save();});
+$('hide').addEventListener('change',()=>{S.hide=$('hide').checked;save();applyHide();});
+// ---------- voices
+let voices=[];
+const fillVoices=()=>{voices=speechSynthesis.getVoices();const fill=(sel,pre,key,pref)=>{const list=voices.filter(v=>v.lang.toLowerCase().startsWith(pre)&&!/Irina|Pavel/i.test(v.name));sel.innerHTML=list.map(v=>'<option value="'+esc(v.name)+'">'+esc(v.name.replace(/^Microsoft /,'').replace(/ Online \(Natural\)/,' (natural)').replace(/ - .*/,''))+'</option>').join('')||'<option value="">(none found)</option>';const want=S[key]&&list.find(v=>v.name===S[key])?S[key]:(list.find(v=>pref.test(v.name))||list[0]||{}).name;if(want)sel.value=want;S[key]=sel.value;};
+ fill($('ven'),'en-us','en',/Natural/i);fill($('vru'),'ru','ru',/Natural/i);if(!/Natural/i.test(S.en)){const g=voices.find(v=>/Google US English/.test(v.name));if(g&&!S.enPicked){$('ven').value=g.name;S.en=g.name;}}if(!/Natural/i.test(S.ru)){const g=voices.find(v=>/Google русский/.test(v.name));if(g&&!S.ruPicked){$('vru').value=g.name;S.ru=g.name;}}};
+try{fillVoices();speechSynthesis.onvoiceschanged=fillVoices;}catch(e){}
+$('ven').addEventListener('change',()=>{S.en=$('ven').value;S.enPicked=true;save();});$('vru').addEventListener('change',()=>{S.ru=$('vru').value;S.ruPicked=true;save();});
+// ---------- YouTube player (one, fixed beside the lessons)
+let P=null,ytReady;const ytP=new Promise(r=>ytReady=r);
+window.onYouTubeIframeAPIReady=()=>ytReady();
+const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
+let onEnded=null;
+const getP=async()=>{await ytP;if(P)return P;await new Promise(r=>{P=new YT.Player('yt-main',{width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r(),onStateChange:e=>{if(e.data===1&&cur&&cur.kind==='yt')cur.started=true;if(e.data===0&&onEnded)onEnded();}}});});return P;};
+// ---------- text cleaned for the voice: no brackets, no ellipses, separators read as pauses not symbols
+const clean=t=>String(t).replace(/\[|\]/g,'').replace(/…/g,'').replace(/\s*[·•]\s*/g,', ').replace(/(\w)\s*–\s*(\w)/g,'$1, $2').replace(/\s*;\s*/g,'. ').replace(/[«»“”]/g,'');
+// ---------- one active item at a time
+let cur=null; // {ctl, kind:'yt'|'tts', state:'playing'|'paused', iv}
+const big=(on,lbl,txt)=>{$('big').hidden=!on;if(on){$('bigl').textContent=lbl;$('bigt').textContent=txt;}};
+const now=(lbl,txt)=>{const n=$('now-main');n.querySelector('.lbl').textContent=lbl;n.querySelector('.txt').textContent=txt;};
+const lit=(ln)=>{document.querySelectorAll('.ln.on').forEach(x=>x.classList.remove('on'));if(ln){ln.classList.add('on');const t=ln.querySelector('.t');if(t){t.classList.remove('hid');t.dataset.heard='1';}}};
+const applyHide=()=>{document.querySelectorAll('.ln .t').forEach(t=>{if(S.hide&&!t.dataset.heard)t.classList.add('hid');else t.classList.remove('hid');});};
+const setCtl=(ctl,st)=>{ctl.classList.toggle('on',st==='playing');ctl.classList.toggle('paused',st==='paused');const b=ctl.querySelector('[data-act=toggle]');if(b){b.textContent=st==='playing'?'⏸':'▶';b.setAttribute('aria-label',st==='playing'?'Pause':'Play');}};
+const finish=()=>{if(!cur)return;clearInterval(cur.iv);setCtl(cur.ctl,null);lit(null);now('Done',cur.txt||'');cur=null;onEnded=null;};
+const stopAll=()=>{if(cur){if(cur.kind==='yt'){try{P.pauseVideo();}catch(e){}}clearInterval(cur.iv);setCtl(cur.ctl,null);}try{speechSynthesis.cancel();}catch(e){}cur=null;onEnded=null;lit(null);big(false);now('Stopped','');};
+const info=ctl=>{const d=ctl.dataset;if(d.kind==='say')return {kind:'tts',lang:d.lang,text:d.text,label:d.lang==='ru'?'Русский':'English'};
+ const seg=ctl.closest('.seg');const l=L.find(x=>x.id===seg.dataset.l);const c=seg.dataset.c==='R'?{vid:l.compare.vid,segs:l.compare.segs,lang:'ru'}:{vid:l.drills[+seg.dataset.c].vid,segs:l.drills[+seg.dataset.c].segs,lang:'en'};
+ const [a,b,o,t]=c.segs[+seg.dataset.s];const en=c.lang==='en'?o:t,ru=c.lang==='en'?t:o;
+ if(d.kind==='o')return {kind:'yt',vid:c.vid,a,b,text:o,label:'Original · '+fmt(a)+'–'+fmt(b),ln:ctl.closest('.ln')};
+ return {kind:'tts',lang:d.kind,text:d.kind==='en'?en:ru,label:d.kind==='en'?'English':'Русский',ln:ctl.closest('.ln')};};
+const speakFrom=(me,off)=>{const full=clean(me.txt);me.tok=(me.tok||0)+1;const tok=me.tok;me.pos=off;
+ if(!voices.length)voices=speechSynthesis.getVoices();
+ const go=()=>{if(tok!==me.tok||cur!==me)return;try{const u=new SpeechSynthesisUtterance(full.slice(off));const name=me.lang==='ru'?S.ru:S.en;const v=voices.find(x=>x.name===name);if(v){u.voice=v;u.lang=v.lang;}else u.lang=me.lang==='ru'?'ru-RU':'en-US';u.rate=S.rate;
+  u.onboundary=e=>{if(tok===me.tok&&e.name!=='sentence')me.pos=off+(e.charIndex||0);};const end=()=>{if(cur===me&&tok===me.tok&&me.state==='playing')finish();};u.onend=end;u.onerror=end;speechSynthesis.speak(u);}catch(e){finish();}};
+ if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,120);}else go();};
+const play=async ctl=>{
+ stopAll();const it=info(ctl);cur={ctl,kind:it.kind,state:'playing',txt:it.text,lang:it.lang};setCtl(ctl,'playing');if(it.ln)lit(it.ln);
+ if(it.kind==='yt'){big(false);now(it.label,it.text);const p=await getP();if(!cur||cur.ctl!==ctl)return;const me=cur;
+  me.started=false;onEnded=()=>{if(cur===me&&me.started)finish();};p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});me.b=it.b;me.a=it.a;
+  me.iv=setInterval(()=>{if(cur!==me)return clearInterval(me.iv);try{const ct=p.getCurrentTime();if(me.started&&ct>=it.a-1&&ct>=it.b-0.05){p.pauseVideo();finish();}}catch(e){}},60);}
+ else{big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
+};
+const pause=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='playing')return;cur.state='paused';try{speechSynthesis.pause();}catch(e){}setCtl(cur.ctl,'paused');now('Paused',cur.txt);};
+const resume=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='paused')return;cur.state='playing';setCtl(cur.ctl,'playing');now(cur.lang==='ru'?'Русский':'English',cur.txt);try{speechSynthesis.resume();}catch(e){}const me=cur;setTimeout(()=>{if(cur===me&&me.state==='playing'&&!speechSynthesis.speaking)speakFrom(me,me.pos||0);},400);};
+const toggle=ctl=>{if(cur&&cur.ctl===ctl){if(cur.state==='playing')pause();else resume();}else play(ctl);};
+document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
+// ---------- render
+const ctl=(lab,kind,extra='')=>'<span class="ctl" data-kind="'+kind+'" '+extra+'><span class="lab">'+lab+'</span>'+(kind==='o'?'<button class="ic p" type="button" data-act="play" aria-label="Play original from the start">▶</button>':'<button class="ic p" type="button" data-act="toggle" aria-label="Play">▶</button><button class="ic z" type="button" data-act="restart" aria-label="Start over">↺</button>')+'</span>';
+const say=(lang,text,lab)=>ctl(lab||(lang==='ru'?'RU':'EN'),'say','data-lang="'+lang+'" data-text="'+esc(text)+'"');
+const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='en'?o:t,ru=origLang==='en'?t:o;
+ return '<div class="seg" data-rid="'+lid+'-'+ci+'-'+si+'" data-l="'+lid+'" data-c="'+ci+'" data-s="'+si+'"><div class="hd"><span>Segment '+(si+1)+' · '+fmt(a)+'–'+fmt(b)+'</span>'+'<button class="td" type="button" data-act="drop" data-rid="'+lid+'-'+ci+'-'+si+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button>'+'</div>'+
+ '<div class="ln" data-k="o">'+ctl('Original','o')+'<div class="t" lang="'+origLang+'">'+esc(o)+'</div></div>'+
+ '<div class="ln" data-k="en">'+ctl('English','en')+'<div class="t" lang="en">'+esc(en)+'</div></div>'+
+ '<div class="ln" data-k="ru">'+ctl('Русский','ru')+'<div class="t" lang="ru">'+esc(ru)+'</div></div></div>';};
+const html=L.map(l=>{
+ if(l.upcoming)return '<section class="lesson up" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+' · coming next</div><h1>'+esc(l.title)+'</h1><p class="intro">'+esc(l.intro)+'</p></div></div></section>';
+ const clips=l.drills.map((c,ci)=>'<div class="clip"><h3>US clip '+c.clip+' · '+esc(c.speaker)+'</h3><div class="meta">'+esc(c.court)+' · '+esc(c.note)+' · <a href="https://www.youtube.com/watch?v='+c.vid+'">source on YouTube</a></div>'+
+   c.segs.map((sg,si)=>segHtml(l.id,ci,si,sg,'en')).join('')+'</div>').join('');
+ const cp=l.compare;
+ const comp='<div class="clip"><h3>Russian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'R',si,sg,'ru')).join('')+'</div>'+
+   '<div class="pts">'+cp.points.map(p=>'<div class="pt"><h3>'+esc(p[0])+'</h3>'+esc(p[1])+'<div style="margin-top:6px">'+say('en',p[0]+'. '+p[1],'Listen')+'</div></div>').join('')+'</div>';
+ const voc='<table class="vocab"><thead><tr><th>English</th><th>Русский</th></tr></thead><tbody>'+l.vocab.map((v,vi)=>'<tr data-rid="'+l.id+'-v'+vi+'"><td>'+esc(v[0])+'<div>'+say('en',v[0])+'</div></td><td lang="ru">'+esc(v[1])+'<div>'+say('ru',v[1].replace(/\(.*?\)/g,''))+'</div></td><td>'+'<button class="td" type="button" data-act="drop" data-rid="'+l.id+'-v'+vi+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button>'+'</td></tr>').join('')+'</tbody></table>';
+ const why='<div class="why">'+l.why.map(w=>'<div class="w"><h3>'+esc(w.h)+'</h3><div>'+esc(w.en)+'</div><div>'+say('en',w.h.replace(/[“”]/g,'')+'. '+w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
+ const ety='<div class="why">'+l.etym.map(w=>'<div class="w"><div>'+esc(w.en)+'</div><div>'+say('en',w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
+ const sight=l.sight.map((x,xi)=>{const ml=x.dir.startsWith('EN')?'ru':'en';return '<div class="sight" data-rid="'+l.id+'-x'+xi+'"><h3>'+esc(x.dir)+' · '+esc(x.title)+' <button class="td" type="button" data-act="drop" data-rid="'+l.id+'-x'+xi+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button></h3><div class="src" lang="'+(ml==='ru'?'en':'ru')+'">'+esc(x.src)+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b d" type="button" data-act="timer" data-sec="120">Start 2-minute timer</button><span class="timer" aria-live="polite"></span><button class="b s" type="button" data-act="model">Show model translation</button>'+say(ml,x.model,'Model')+'</div><div class="model" hidden lang="'+ml+'">'+esc(x.model)+'</div></div>';}).join('');
+ return '<section class="lesson" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+'</div><h1>'+esc(l.title)+'</h1><div class="kicker" style="font-weight:400">'+esc(l.subtitle)+'</div>'+
+  '<div class="focus">'+Object.entries(l.focus).map(([k,v])=>'<span>'+esc(k)+' '+'●'.repeat(v)+'</span>').join('')+'</div><p class="intro">'+esc(l.intro)+'</p>'+
+  '<h2>Drill: US courts</h2><p class="note">Judges and lawyers: render English → Russian. Original: ▶ plays the segment from its start and stops at its end. Voice: ▶ plays and turns into ⏸ to pause; ↺ starts the line over at any time. The real audio rules; the English text is our cleaned-up reading of auto-captions, names left out.</p>'+clips+
+  '<h2>Vocabulary</h2>'+voc+'<h2>The Russian court: same moment, different system</h2><p class="note">Russian → English practice, and what differs.</p>'+comp+
+  '<h2>Word choices and why</h2>'+why+'<h2>Where the words come from</h2>'+ety+'<h2>Sight translation</h2>'+sight+'</div></div></section>';
+}).join('');
+$('lessons').innerHTML=html;
+$('lessonnav').innerHTML=L.map(l=>'<a href="#'+l.id+'">'+l.id+(l.upcoming?' (next)':'')+'</a>').join(' · ');
+applyHide();
+// ---------- removed exercises (kept in this browser; Restore brings them back)
+let DROP=[];try{DROP=JSON.parse(localStorage.getItem('cvp-removed')||'[]');}catch(e){}
+const saveDrop=()=>{try{localStorage.setItem('cvp-removed',JSON.stringify(DROP));}catch(e){}};
+const applyDrop=()=>{document.querySelectorAll('[data-rid]').forEach(el=>{if(el.matches('button'))return;el.classList.toggle('gone',DROP.includes(el.dataset.rid));});const r=$('removed');r.textContent='';if(DROP.length){r.append('Removed: '+DROP.length+' ');const b=document.createElement('button');b.className='b s';b.type='button';b.dataset.act='restore';b.textContent='Restore all';r.append(b);}};
+applyDrop();
+// ---------- actions
+let tmr=null;
+document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;
+ if(act==='model'){const m=b.closest('.sight').querySelector('.model');m.hidden=!m.hidden;b.textContent=m.hidden?'Show model translation':'Hide model translation';return;}
+ if(act==='timer'){const out=b.parentElement.querySelector('.timer');clearInterval(tmr);let left=Number(b.dataset.sec);out.textContent=fmt(left);tmr=setInterval(()=>{left--;out.textContent=left>0?fmt(left):'Time';if(left<=0)clearInterval(tmr);},1000);return;}
+ if(act==='drop'){const id=b.dataset.rid;const el=document.querySelector('[data-rid="'+id+'"]:not(button)');if(cur&&el&&el.contains(cur.ctl))stopAll();if(!DROP.includes(id))DROP.push(id);saveDrop();applyDrop();return;}
+ if(act==='restore'){DROP=[];saveDrop();applyDrop();return;}
+ const c=b.closest('.ctl');if(!c)return;
+ if(act==='play'||act==='restart')play(c);else if(act==='toggle')toggle(c);
+});
+}
+</script>
+</body>
+</html>

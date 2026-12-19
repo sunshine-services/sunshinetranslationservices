@@ -121,8 +121,12 @@ const pickVoice=lang=>{const pre=lang==='en'?'en-us':lang;const list=voices.filt
 let P=null,ytReady;const ytP=new Promise(r=>ytReady=r);
 window.onYouTubeIframeAPIReady=()=>ytReady();
 const sc=document.createElement('script');sc.src='https://www.youtube.com/iframe_api';document.head.appendChild(sc);
-let onEnded=null;
-const getP=async()=>{await ytP;if(P)return P;await new Promise(r=>{P=new YT.Player('yt-main',{width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r(),onStateChange:e=>{if(e.data===1&&cur&&cur.kind==='yt')cur.started=true;if(e.data===0&&onEnded)onEnded();}}});});return P;};
+let onEnded=null,ytWd=null,ytLast=null;
+const ytFallback=()=>{const it=ytLast;if(!it||!cur||cur.kind!=='yt')return;clearInterval(cur.iv);try{P&&P.stopVideo();}catch(e){}
+ const u='https://www.youtube.com/watch?v='+it.vid+'&t='+Math.floor(it.a)+'s';
+ big(true,'YouTube','');$('bigt').innerHTML='<span style="font-size:17px;font-weight:400;display:block;margin-bottom:12px">YouTube would not play the clip here. Open this moment on YouTube in a new tab; this page stays open.</span><a href="'+u+'" target="_blank" rel="noopener" style="display:inline-block;background:#f2b632;color:#10372d;border-radius:999px;padding:8px 16px;font-size:16px;text-decoration:none">▶ Watch on YouTube ('+fmt(it.a)+')</a>';
+ setCtl(cur.ctl,null);cur=null;onEnded=null;};
+const getP=async()=>{await ytP;if(P)return P;await new Promise(r=>{P=new YT.Player('yt-main',{host:'https://www.youtube-nocookie.com',width:'100%',height:'100%',playerVars:{rel:0,modestbranding:1,playsinline:1,origin:location.origin},events:{onReady:()=>r(),onError:()=>ytFallback(),onStateChange:e=>{if(e.data===1&&cur&&cur.kind==='yt'){cur.started=true;clearTimeout(ytWd);}if(e.data===0&&onEnded)onEnded();}}});});return P;};
 // ---------- text cleaned for the voice: no brackets, no ellipses, separators read as pauses not symbols
 const clean=t=>String(t).replace(/\[|\]/g,'').replace(/…/g,'').replace(/\s*[·•]\s*/g,', ').replace(/(\w)\s*–\s*(\w)/g,'$1, $2').replace(/\s*;\s*/g,'. ').replace(/[«»“”]/g,'');
 // ---------- one active item at a time
@@ -146,7 +150,7 @@ const speakFrom=(me,off)=>{const full=clean(me.txt);me.tok=(me.tok||0)+1;const t
  if(speechSynthesis.speaking||speechSynthesis.pending){speechSynthesis.cancel();setTimeout(go,120);}else go();};
 const play=async ctl=>{
  stopAll();const it=info(ctl);cur={ctl,kind:it.kind,state:'playing',txt:it.text,lang:it.lang};setCtl(ctl,'playing');if(it.ln)lit(it.ln);
- if(it.kind==='yt'){big(false);now(it.label,it.text);const p=await getP();if(!cur||cur.ctl!==ctl)return;const me=cur;
+ if(it.kind==='yt'){big(false);now(it.label,it.text);ytLast=it;clearTimeout(ytWd);const meW=cur;ytWd=setTimeout(()=>{if(cur===meW&&!meW.started)ytFallback();},9000);const p=await getP();if(!cur||cur.ctl!==ctl)return;const me=cur;
   me.started=false;onEnded=()=>{if(cur===me&&me.started)finish();};p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});me.b=it.b;me.a=it.a;
   me.iv=setInterval(()=>{if(cur!==me)return clearInterval(me.iv);try{const ct=p.getCurrentTime();if(me.started&&ct>=it.a-1&&ct>=it.b-0.05){p.pauseVideo();finish();}}catch(e){}},60);}
  else{if(!voices.length)loadV();if(voices.length&&!pickVoice(it.lang)){const hh=ctl.closest('[id^="x-"]');window.__lastLine=hh?hh.id:'';setCtl(ctl,null);cur=null;now(it.label,it.text);noVoicePop(it.lang);return;}big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
@@ -166,14 +170,14 @@ const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='
  (sg[4]&&origLang!=='uk'?'<div class="ln" data-k="uk">'+ctl('Українська','uk')+'<div class="t" lang="uk">'+esc(sg[4])+'</div></div>':'')+'</div>';};
 const ptsHtml=(lid,sec,pts)=>'<div class="pts">'+pts.map((p,i)=>'<div class="pt" data-pt="'+lid+'|'+sec+'|'+i+'"><h3>'+esc(p[0])+'</h3><div class="ptx">'+esc(p[1])+'</div></div>').join('')+'</div>';
 const ptLang=lang=>{const T=window.CVP_POINTS||{};document.querySelectorAll('.pt[data-pt]').forEach(el=>{const [lid,sec,i]=el.dataset.pt.split('|');const l=L.find(x=>x.id===lid);const src=(sec==='U'?l.compare_uk:l.compare).points[+i];const tr=(T[el.dataset.pt]||{})[lang]||src;el.querySelector('h3').textContent=tr[0];el.querySelector('.ptx').textContent=tr[1];el.lang=(T[el.dataset.pt]||{})[lang]?lang:'en';});};
-const compU=l=>{const cp=l.compare_uk;return '<div class="clip"><h3>Ukrainian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'U',si,sg,'uk')).join('')+'</div>'+
+const compU=l=>{const cp=l.compare_uk;return '<div class="clip"><h3>Ukrainian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'U',si,sg,'uk')).join('')+'</div>'+
  ptsHtml(l.id,'U',cp.points);};
 const html=L.map(l=>{
  if(l.upcoming)return '<section class="lesson up" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+' · coming next</div><h1>'+esc(l.title)+'</h1><p class="intro">'+esc(l.intro)+'</p></div></div></section>';
- const clips=l.drills.map((c,ci)=>'<div class="clip"><h3>US clip '+c.clip+' · '+esc(c.speaker)+'</h3><div class="meta">'+esc(c.court)+' · '+esc(c.note)+' · <a href="https://www.youtube.com/watch?v='+c.vid+'">source on YouTube</a></div>'+
+ const clips=l.drills.map((c,ci)=>'<div class="clip"><h3>US clip '+c.clip+' · '+esc(c.speaker)+'</h3><div class="meta">'+esc(c.court)+' · '+esc(c.note)+' · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+c.vid+'">source on YouTube</a></div>'+
    c.segs.map((sg,si)=>segHtml(l.id,ci,si,sg,'en')).join('')+'</div>').join('');
  const cp=l.compare;
- const comp='<div class="clip"><h3>Russian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'R',si,sg,'ru')).join('')+'</div>'+
+ const comp='<div class="clip"><h3>Russian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a target="_blank" rel="noopener" href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'R',si,sg,'ru')).join('')+'</div>'+
    ptsHtml(l.id,'R',cp.points);
  const voc='<table class="vocab"><thead><tr><th>English</th><th>Русский</th><th>Українська</th></tr></thead><tbody>'+l.vocab.map((v,vi)=>'<tr data-rid="'+l.id+'-v'+vi+'"><td>'+esc(v[0])+'<div>'+say('en',v[0])+'</div></td><td lang="ru">'+esc(v[1])+'<div>'+say('ru',v[1].replace(/\(.*?\)/g,''))+'</div></td><td lang="uk">'+(v[2]?esc(v[2])+'<div>'+say('uk',v[2].replace(/\(.*?\)/g,''))+'</div>':'')+'</td></tr>').join('')+'</tbody></table>';
  const why='<div class="why">'+l.why.map(w=>'<div class="w"><h3>'+esc(w.h)+'</h3><div>'+esc(w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div></div>').join('')+'</div>';

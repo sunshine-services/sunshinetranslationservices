@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sight translation practice — Sunshine Translation Services</title>
+<meta name="description" content="Free sight translation practice in English, Russian and Ukrainian: everyday documents, a timer, model answers sentence by sentence, and a record-yourself button.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fff;--ink:#14203a;--soft:#4b5873;--line:#e2e7f0;--pale:#f4f6fa;--blue:#2f69c2;--deep:#0f2552;--sun:#f2b632;--card:#fff;--ok:#1f7a4d}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,4.4vw,54px)}h2{font-size:30px}h3{font-size:22px}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1180px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1e4b9a 0,var(--deep) 60%);color:#fff}
+.hero p{color:#d3ddf2;max-width:46em;font-size:18px;margin:0}
+.dir{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:center;margin:0 0 22px}
+.seg{display:inline-flex;background:var(--pale);border:1px solid var(--line);border-radius:999px;padding:3px}
+.seg button{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--soft);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.seg button:disabled{opacity:.35;cursor:not-allowed}
+.lbl{font-weight:600;font-size:14px;color:var(--soft)}
+.docs{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:14px}
+.doc{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:var(--card);cursor:pointer;text-align:left;font:inherit;color:inherit;transition:border-color .15s,box-shadow .15s}
+.doc:hover,.doc:focus-visible{border-color:var(--blue);box-shadow:0 6px 18px rgba(20,40,90,.08);outline:none}
+.doc[aria-current=true]{border-color:var(--blue);background:#f2f6fd}
+.doc small{display:block;color:var(--soft);font-size:12.5px;font-weight:600;letter-spacing:.03em;text-transform:uppercase}
+.doc b{display:block;font:700 20px/1.2 "Cormorant Garamond",serif;margin:4px 0 2px}
+.doc span{font-size:13px;color:var(--soft)}
+#practice{margin-top:30px;border-top:1px solid var(--line);padding-top:28px}
+#practice[hidden]{display:none}
+.src{font-size:clamp(18px,1.8vw,21px);line-height:1.65;background:var(--pale);border:1px solid var(--line);border-radius:14px;padding:22px 24px;margin:0 0 16px}
+.tools{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin:0 0 18px}
+.b{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font:600 14px Inter,sans-serif;cursor:pointer}
+.b[hidden]{display:none}.b:hover{border-color:var(--blue);color:var(--blue)}
+.b.pri{background:var(--blue);border-color:var(--blue);color:#fff}
+.b.pri:hover{background:#2558a8;color:#fff}
+.b.rec[aria-pressed=true]{background:#c0392b;border-color:#c0392b;color:#fff}
+.timer{font:600 22px/1 Inter,sans-serif;font-variant-numeric:tabular-nums;min-width:70px}
+.timer.over{color:#c0392b}
+.terms{display:none;border:1px dashed var(--line);border-radius:12px;padding:12px 16px;margin:0 0 18px;font-size:15px}
+.terms.on{display:block}
+.terms table{border-collapse:collapse;width:100%}.terms td{padding:4px 10px 4px 0;vertical-align:top}.terms td:first-child{font-weight:600}
+.model h3{margin-top:6px}
+.ms{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;align-items:start;padding:8px 0;border-bottom:1px solid var(--line)}
+.ms .t{font-size:17.5px}
+.ms button{width:36px;height:36px;border-radius:50%;border:0;background:var(--blue);color:#fff;cursor:pointer;font-size:14px}
+.ms[hidden]{display:none}
+.note{font-size:14px;color:var(--soft)}
+.done{color:var(--ok);font-weight:600}
+footer{font-size:14px;color:var(--soft)}
+</style></head>
+<body>
+<div id="sitenav"></div><script src="/learn/sitenav.js"></script>
+<header class="band hero"><div class="wrap">
+<h1 data-u="h1">Sight translation practice</h1>
+<p data-u="lead">Read a document in one language and say it aloud in another, at a steady pace, the way an interpreter does in court, at a clinic or at a school meeting. Everyday texts written for practice; check yourself sentence by sentence.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="dir">
+ <span class="lbl" data-u="from">Read in</span><span class="seg" id="from"></span>
+ <span class="lbl" data-u="to">Say it in</span><span class="seg" id="to"></span>
+</div>
+<div class="docs" id="docs"></div>
+<section id="practice" hidden aria-live="polite">
+ <h2 id="ptitle"></h2>
+ <p class="note" data-u="how">Scan it once, start the timer, and render it aloud without stopping. Then compare with the model, one sentence at a time.</p>
+ <div class="tools">
+  <button class="b pri" id="tstart" type="button"></button><span class="timer" id="tclock">0:00</span>
+  <button class="b" id="hear" type="button"></button>
+  <button class="b rec" id="rec" type="button" aria-pressed="false"></button>
+  <button class="b" id="playback" type="button" hidden></button>
+  <button class="b" id="termsbtn" type="button"></button>
+ </div>
+ <div class="src" id="src"></div>
+ <div class="terms" id="terms"></div>
+ <div class="model">
+  <h3 data-u="model">Model translation</h3>
+  <div class="tools"><button class="b" id="next" type="button"></button><button class="b" id="all" type="button"></button><button class="b" id="hide" type="button"></button></div>
+  <div id="ms"></div>
+ </div>
+</section>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" data-u="foot">A free study aid from Sunshine Translation Services. All texts were written for practice; any resemblance to real documents is in the form only. Recordings stay in your browser and are not uploaded.</div></footer>
+<script src="/learn/speech.js"></script>
+<script src="docs.js"></script>
+<script>
+(function(){
+const D=window.STS_DOCS,SP=window.STS_SPEECH,$=id=>document.getElementById(id);
+const LN={en:'English',ru:'Русский',uk:'Українська'},CODES=['en','ru','uk'];
+const U={
+ en:{h1:'Sight translation practice',lead:'Read a document in one language and say it aloud in another, at a steady pace, the way an interpreter does in court, at a clinic or at a school meeting. Everyday texts written for practice; check yourself sentence by sentence.',from:'Read in',to:'Say it in',how:'Scan it once, start the timer, and render it aloud without stopping. Then compare with the model, one sentence at a time.',model:'Model translation',foot:'A free study aid from Sunshine Translation Services. All texts were written for practice; any resemblance to real documents is in the form only. Recordings stay in your browser and are not uploaded.',
+  start:'Start timer',stop:'Stop timer',hear:'▶ Hear the original',rec:'● Record yourself',recstop:'■ Stop recording',play:'▶ Play back',terms:'Key terms',termsHide:'Hide key terms',next:'Show next sentence',all:'Show all',hide:'Hide again',sent:'sentences',lvl:['','easier','harder'],time:'time',doneMsg:'All sentences shown.',noMic:'Recording is not available in this browser.'},
+ ru:{h1:'Практика перевода с листа',lead:'Прочитайте документ на одном языке и произнесите его на другом, в ровном темпе, как это делает переводчик в суде, в поликлинике или на школьном собрании. Бытовые тексты, написанные для практики; проверяйте себя по предложениям.',from:'Читаю на',to:'Говорю на',how:'Просмотрите текст один раз, запустите таймер и переведите его вслух без остановок. Затем сверьтесь с образцом по одному предложению.',model:'Образец перевода',foot:'Бесплатное учебное пособие от Sunshine Translation Services. Все тексты написаны для практики; сходство с реальными документами — только в форме. Записи остаются в вашем браузере и никуда не загружаются.',
+  start:'Запустить таймер',stop:'Остановить таймер',hear:'▶ Прослушать оригинал',rec:'● Записать себя',recstop:'■ Остановить запись',play:'▶ Прослушать запись',terms:'Ключевые термины',termsHide:'Скрыть термины',next:'Показать следующее предложение',all:'Показать всё',hide:'Скрыть',sent:'предложений',lvl:['','проще','сложнее'],time:'время',doneMsg:'Показаны все предложения.',noMic:'Запись недоступна в этом браузере.'},
+ uk:{h1:'Практика перекладу з аркуша',lead:'Прочитайте документ однією мовою й промовте його іншою, у рівному темпі, як це робить перекладач у суді, у поліклініці чи на шкільних зборах. Побутові тексти, написані для практики; перевіряйте себе за реченнями.',from:'Читаю',to:'Кажу',how:'Перегляньте текст один раз, запустіть таймер і перекладіть його вголос без зупинок. Потім звірте зі зразком по одному реченню.',model:'Зразок перекладу',foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Усі тексти написано для практики; схожість зі справжніми документами — лише у формі. Записи залишаються у вашому браузері й нікуди не завантажуються.',
+  start:'Запустити таймер',stop:'Зупинити таймер',hear:'▶ Прослухати оригінал',rec:'● Записати себе',recstop:'■ Зупинити запис',play:'▶ Прослухати запис',terms:'Ключові терміни',termsHide:'Сховати терміни',next:'Показати наступне речення',all:'Показати все',hide:'Сховати',sent:'речень',lvl:['','простіше','складніше'],time:'час',doneMsg:'Показано всі речення.',noMic:'Запис недоступний у цьому браузері.'}
+};
+let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
+let from='en',to='ru',cur=null,shown=0,tIv=null,tLeft=0,rec=null,chunks=[],audioURL=null;
+try{const s=JSON.parse(localStorage.getItem('sts-sight')||'{}');if(s.from)from=s.from;if(s.to&&s.to!==from)to=s.to;}catch(e){}
+const save=()=>{try{localStorage.setItem('sts-sight',JSON.stringify({from,to}))}catch(e){}};
+const T=k=>(U[ui]||U.en)[k];
+const words=d=>d.s.map(x=>x[from]).join(' ').split(/\s+/).length;
+const secs=d=>Math.max(30,Math.ceil(words(d)*0.6/15)*15);
+const fmt=s=>(s<0?'−':'')+Math.floor(Math.abs(s)/60)+':'+String(Math.abs(s)%60).padStart(2,'0');
+function segs(){
+ $('from').innerHTML=CODES.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+(c===from)+'">'+LN[c]+'</button>').join('');
+ $('to').innerHTML=CODES.map(c=>'<button type="button" data-c="'+c+'" aria-pressed="'+(c===to)+'"'+(c===from?' disabled':'')+'>'+LN[c]+'</button>').join('');
+}
+function list(){
+ $('docs').innerHTML=D.map(d=>'<button class="doc" type="button" data-id="'+d.id+'" aria-current="'+(cur&&cur.id===d.id)+'"><small>'+(d.kind[ui]||d.kind.en)+'</small><b lang="'+from+'">'+d.title[from]+'</b><span>'+d.s.length+' '+T('sent')+' · '+T('lvl')[d.level]+' · '+T('time')+' '+fmt(secs(d))+'</span></button>').join('');
+}
+function stopTimer(){clearInterval(tIv);tIv=null;$('tstart').textContent=T('start');}
+function open(id){
+ cur=D.find(d=>d.id===id);shown=0;stopTimer();SP.stop();tLeft=secs(cur);
+ $('practice').hidden=false;$('ptitle').textContent=cur.title[from];$('ptitle').lang=from;
+ $('src').textContent=cur.s.map(x=>x[from]).join(' ');$('src').lang=from;
+ $('terms').innerHTML='<table>'+cur.terms.map(t=>{const m={en:t[0],ru:t[1],uk:t[2]};return '<tr><td lang="'+from+'">'+m[from]+'</td><td lang="'+to+'">'+m[to]+'</td></tr>';}).join('')+'</table>';
+ $('terms').classList.remove('on');
+ $('ms').innerHTML=cur.s.map((x,i)=>'<div class="ms" hidden data-i="'+i+'"><button type="button" aria-label="Play" data-say="'+i+'">▶</button><div class="t" lang="'+to+'">'+x[to]+'</div></div>').join('')+'<p class="done" id="donemsg" hidden></p>';
+ $('tclock').textContent=fmt(tLeft);$('tclock').classList.remove('over');
+ if(audioURL){URL.revokeObjectURL(audioURL);audioURL=null;}$('playback').hidden=true;
+ labels();list();
+ $('practice').scrollIntoView({behavior:'smooth',block:'start'});
+}
+function labels(){
+ document.documentElement.lang=ui;
+ document.querySelectorAll('[data-u]').forEach(n=>{const v=T(n.dataset.u);if(v)n.textContent=v;});
+ $('tstart').textContent=tIv?T('stop'):T('start');$('hear').textContent=T('hear');
+ $('rec').textContent=rec&&rec.state==='recording'?T('recstop'):T('rec');$('playback').textContent=T('play');
+ $('termsbtn').textContent=$('terms').classList.contains('on')?T('termsHide'):T('terms');
+ $('next').textContent=T('next');$('all').textContent=T('all');$('hide').textContent=T('hide');
+ const dm=$('donemsg');if(dm)dm.textContent=T('doneMsg');
+}
+function reveal(n){shown=Math.min(n,cur.s.length);document.querySelectorAll('.ms').forEach(el=>el.hidden=+el.dataset.i>=shown);$('donemsg').hidden=shown<cur.s.length;}
+document.addEventListener('click',async e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.closest('#from')){from=b.dataset.c;if(to===from)to=CODES.find(c=>c!==from);save();segs();list();if(cur)open(cur.id);return;}
+ if(b.closest('#to')){to=b.dataset.c;save();segs();if(cur)open(cur.id);return;}
+ if(b.classList.contains('doc')){open(b.dataset.id);return;}
+ if(!cur)return;
+ if(b.id==='tstart'){if(tIv){stopTimer();return;}tLeft=secs(cur);$('tclock').classList.remove('over');$('tstart').textContent=T('stop');
+   tIv=setInterval(()=>{tLeft--;$('tclock').textContent=fmt(tLeft);if(tLeft<0)$('tclock').classList.add('over');},1000);return;}
+ if(b.id==='hear'){SP.speak(from,cur.s.map(x=>x[from]).join(' '));return;}
+ if(b.id==='termsbtn'){$('terms').classList.toggle('on');labels();return;}
+ if(b.id==='next'){reveal(shown+1);return;}
+ if(b.id==='all'){reveal(cur.s.length);return;}
+ if(b.id==='hide'){reveal(0);return;}
+ if(b.dataset.say!==undefined){SP.speak(to,cur.s[+b.dataset.say][to]);return;}
+ if(b.id==='rec'){
+  if(rec&&rec.state==='recording'){rec.stop();return;}
+  try{const st=await navigator.mediaDevices.getUserMedia({audio:true});chunks=[];rec=new MediaRecorder(st);
+   rec.ondataavailable=ev=>chunks.push(ev.data);
+   rec.onstop=()=>{st.getTracks().forEach(t=>t.stop());if(audioURL)URL.revokeObjectURL(audioURL);audioURL=URL.createObjectURL(new Blob(chunks,{type:rec.mimeType||'audio/webm'}));$('playback').hidden=false;b.setAttribute('aria-pressed','false');labels();};
+   rec.start();b.setAttribute('aria-pressed','true');labels();
+  }catch(err){b.textContent=T('noMic');b.disabled=true;}
+  return;}
+ if(b.id==='playback'&&audioURL){new Audio(audioURL).play();return;}
+});
+document.addEventListener('stslang',e=>{ui=e.detail;labels();list();});
+segs();list();labels();
+const h=location.hash.slice(1);if(h&&D.find(d=>d.id===h))open(h);
+})();
+</script>
+</body></html>

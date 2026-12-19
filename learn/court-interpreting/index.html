@@ -86,7 +86,7 @@ table{border-collapse:collapse;width:100%}td,th{text-align:left;vertical-align:t
  <label><input id="hide" type="checkbox"> Hide text until heard</label>
  <button class="b s" id="stop" type="button">■ Stop (Esc)</button>
  <span id="lessonnav"></span>
- <span id="removed"></span>
+
 </div>
 <main id="lessons"></main><p style="max-width:1240px;margin:0 auto 40px;padding:0 max(5vw,16px);font-size:14px;color:var(--muted)">A free study aid from Sunshine Translation Services. Clips play from their public sources on YouTube; the English and Russian renderings are ours, written for practice, not certified translations. Voices come from your own browser.</p>
 <aside class="player" aria-label="Player"><div class="ytbox"><div id="yt-main"></div><div class="big" id="big" hidden><div class="lbl" id="bigl"></div><div class="txt" id="bigt"></div></div></div><div class="now" id="now-main"><div class="lbl">Ready</div><div class="txt">Press any ▶.</div></div></aside>
@@ -152,7 +152,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')stopAll();});
 const ctl=(lab,kind,extra='')=>'<span class="ctl" data-kind="'+kind+'" '+extra+'><span class="lab">'+lab+'</span>'+(kind==='o'?'<button class="ic p" type="button" data-act="play" aria-label="Play original from the start">▶</button>':'<button class="ic p" type="button" data-act="toggle" aria-label="Play">▶</button><button class="ic z" type="button" data-act="restart" aria-label="Start over">↺</button>')+'</span>';
 const say=(lang,text,lab)=>ctl(lab||(lang==='ru'?'RU':'EN'),'say','data-lang="'+lang+'" data-text="'+esc(text)+'"');
 const segHtml=(lid,ci,si,sg,origLang)=>{const [a,b,o,t]=sg;const en=origLang==='en'?o:t,ru=origLang==='en'?t:o;
- return '<div class="seg" data-rid="'+lid+'-'+ci+'-'+si+'" data-l="'+lid+'" data-c="'+ci+'" data-s="'+si+'"><div class="hd"><span>Segment '+(si+1)+' · '+fmt(a)+'–'+fmt(b)+'</span>'+'<button class="td" type="button" data-act="drop" data-rid="'+lid+'-'+ci+'-'+si+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button>'+'</div>'+
+ return '<div class="seg" data-rid="'+lid+'-'+ci+'-'+si+'" data-l="'+lid+'" data-c="'+ci+'" data-s="'+si+'"><div class="hd"><span>Segment '+(si+1)+' · '+fmt(a)+'–'+fmt(b)+'</span>'+'</div>'+
  '<div class="ln" data-k="o">'+ctl('Original','o')+'<div class="t" lang="'+origLang+'">'+esc(o)+'</div></div>'+
  '<div class="ln" data-k="en">'+ctl('English','en')+'<div class="t" lang="en">'+esc(en)+'</div></div>'+
  '<div class="ln" data-k="ru">'+ctl('Русский','ru')+'<div class="t" lang="ru">'+esc(ru)+'</div></div></div>';};
@@ -163,10 +163,10 @@ const html=L.map(l=>{
  const cp=l.compare;
  const comp='<div class="clip"><h3>Russian court · '+esc(cp.speaker)+'</h3><div class="meta">'+esc(cp.court)+' · <a href="https://www.youtube.com/watch?v='+cp.vid+'">source on YouTube</a></div>'+cp.segs.map((sg,si)=>segHtml(l.id,'R',si,sg,'ru')).join('')+'</div>'+
    '<div class="pts">'+cp.points.map(p=>'<div class="pt"><h3>'+esc(p[0])+'</h3>'+esc(p[1])+'<div style="margin-top:6px">'+say('en',p[0]+'. '+p[1],'Listen')+'</div></div>').join('')+'</div>';
- const voc='<table class="vocab"><thead><tr><th>English</th><th>Русский</th></tr></thead><tbody>'+l.vocab.map((v,vi)=>'<tr data-rid="'+l.id+'-v'+vi+'"><td>'+esc(v[0])+'<div>'+say('en',v[0])+'</div></td><td lang="ru">'+esc(v[1])+'<div>'+say('ru',v[1].replace(/\(.*?\)/g,''))+'</div></td><td>'+'<button class="td" type="button" data-act="drop" data-rid="'+l.id+'-v'+vi+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button>'+'</td></tr>').join('')+'</tbody></table>';
+ const voc='<table class="vocab"><thead><tr><th>English</th><th>Русский</th></tr></thead><tbody>'+l.vocab.map((v,vi)=>'<tr data-rid="'+l.id+'-v'+vi+'"><td>'+esc(v[0])+'<div>'+say('en',v[0])+'</div></td><td lang="ru">'+esc(v[1])+'<div>'+say('ru',v[1].replace(/\(.*?\)/g,''))+'</div></td><td>'+'</td></tr>').join('')+'</tbody></table>';
  const why='<div class="why">'+l.why.map(w=>'<div class="w"><h3>'+esc(w.h)+'</h3><div>'+esc(w.en)+'</div><div>'+say('en',w.h.replace(/[“”]/g,'')+'. '+w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
  const ety='<div class="why">'+l.etym.map(w=>'<div class="w"><div>'+esc(w.en)+'</div><div>'+say('en',w.en)+'</div><div class="ru" lang="ru">'+esc(w.ru)+'</div><div>'+say('ru',w.ru)+'</div></div>').join('')+'</div>';
- const sight=l.sight.map((x,xi)=>{const ml=x.dir.startsWith('EN')?'ru':'en';return '<div class="sight" data-rid="'+l.id+'-x'+xi+'"><h3>'+esc(x.dir)+' · '+esc(x.title)+' <button class="td" type="button" data-act="drop" data-rid="'+l.id+'-x'+xi+'" title="Remove this exercise" aria-label="Remove this exercise">👎</button></h3><div class="src" lang="'+(ml==='ru'?'en':'ru')+'">'+esc(x.src)+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b d" type="button" data-act="timer" data-sec="120">Start 2-minute timer</button><span class="timer" aria-live="polite"></span><button class="b s" type="button" data-act="model">Show model translation</button>'+say(ml,x.model,'Model')+'</div><div class="model" hidden lang="'+ml+'">'+esc(x.model)+'</div></div>';}).join('');
+ const sight=l.sight.map((x,xi)=>{const ml=x.dir.startsWith('EN')?'ru':'en';return '<div class="sight" data-rid="'+l.id+'-x'+xi+'"><h3>'+esc(x.dir)+' · '+esc(x.title)+'</h3><div class="src" lang="'+(ml==='ru'?'en':'ru')+'">'+esc(x.src)+'</div><div style="margin-top:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center"><button class="b d" type="button" data-act="timer" data-sec="120">Start 2-minute timer</button><span class="timer" aria-live="polite"></span><button class="b s" type="button" data-act="model">Show model translation</button>'+say(ml,x.model,'Model')+'</div><div class="model" hidden lang="'+ml+'">'+esc(x.model)+'</div></div>';}).join('');
  return '<section class="lesson" id="'+l.id+'"><div class="wrap"><div class="grid"><div class="kicker">Lesson '+l.id.slice(1)+'</div><h1>'+esc(l.title)+'</h1><div class="kicker" style="font-weight:400">'+esc(l.subtitle)+'</div>'+
   '<div class="focus">'+Object.entries(l.focus).map(([k,v])=>'<span>'+esc(k)+' '+'●'.repeat(v)+'</span>').join('')+'</div><p class="intro">'+esc(l.intro)+'</p>'+
   '<h2>Drill: US courts</h2><p class="note">Judges and lawyers: render English → Russian. Original: ▶ plays the segment from its start and stops at its end. Voice: ▶ plays and turns into ⏸ to pause; ↺ starts the line over at any time. The real audio rules; the English text is our cleaned-up reading of auto-captions, names left out.</p>'+clips+
@@ -176,18 +176,12 @@ const html=L.map(l=>{
 $('lessons').innerHTML=html;
 $('lessonnav').innerHTML=L.map(l=>'<a href="#'+l.id+'">'+l.id+(l.upcoming?' (next)':'')+'</a>').join(' · ');
 applyHide();
-// ---------- removed exercises (kept in this browser; Restore brings them back)
-let DROP=[];try{DROP=JSON.parse(localStorage.getItem('cvp-removed')||'[]');}catch(e){}
-const saveDrop=()=>{try{localStorage.setItem('cvp-removed',JSON.stringify(DROP));}catch(e){}};
-const applyDrop=()=>{document.querySelectorAll('[data-rid]').forEach(el=>{if(el.matches('button'))return;el.classList.toggle('gone',DROP.includes(el.dataset.rid));});const r=$('removed');r.textContent='';if(DROP.length){r.append('Removed: '+DROP.length+' ');const b=document.createElement('button');b.className='b s';b.type='button';b.dataset.act='restore';b.textContent='Restore all';r.append(b);}};
-applyDrop();
+try{localStorage.removeItem('cvp-removed');}catch(e){}
 // ---------- actions
 let tmr=null;
 document.addEventListener('click',e=>{const b=e.target.closest('button[data-act]');if(!b)return;const act=b.dataset.act;
  if(act==='model'){const m=b.closest('.sight').querySelector('.model');m.hidden=!m.hidden;b.textContent=m.hidden?'Show model translation':'Hide model translation';return;}
  if(act==='timer'){const out=b.parentElement.querySelector('.timer');clearInterval(tmr);let left=Number(b.dataset.sec);out.textContent=fmt(left);tmr=setInterval(()=>{left--;out.textContent=left>0?fmt(left):'Time';if(left<=0)clearInterval(tmr);},1000);return;}
- if(act==='drop'){const id=b.dataset.rid;const el=document.querySelector('[data-rid="'+id+'"]:not(button)');if(cur&&el&&el.contains(cur.ctl))stopAll();if(!DROP.includes(id))DROP.push(id);saveDrop();applyDrop();return;}
- if(act==='restore'){DROP=[];saveDrop();applyDrop();return;}
  const c=b.closest('.ctl');if(!c)return;
  if(act==='play'||act==='restart')play(c);else if(act==='toggle')toggle(c);
 });

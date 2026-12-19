@@ -104,6 +104,7 @@ $('rate').addEventListener('change',()=>{S.rate=Number($('rate').value);save();}
 $('hide').addEventListener('change',()=>{S.hide=$('hide').checked;save();applyHide();});
 // ---------- voices: one default per language for the whole site; the first preference found on the visitor's device is used
 const VOICE_PREF={en:[/Microsoft (Aria|Jenny|Guy) Online/i,/Google US English/i,/Natural/i,/Samantha/i],ru:[/Microsoft (Svetlana|Dmitry) Online/i,/Google русский/i,/Natural/i,/Milena/i],uk:[/Microsoft (Polina|Ostap) Online/i,/Google українськ/i,/Natural/i,/Lesya/i]};
+const NOVOICE={uk:'This device has no Ukrainian voice. Open this page in Microsoft Edge (it includes Ukrainian voices), or on a phone with Ukrainian text-to-speech. The Ukrainian text is shown here.',ru:'This device has no Russian voice. The Russian text is shown here.',en:'This device has no English voice.'};
 const LOC={en:'en-US',ru:'ru-RU',uk:'uk-UA'},LBL={en:'English',ru:'Русский',uk:'Українська'};
 let voices=[];const loadV=()=>{try{voices=speechSynthesis.getVoices();}catch(e){}};loadV();try{speechSynthesis.onvoiceschanged=loadV;}catch(e){}
 const pickVoice=lang=>{const pre=lang==='en'?'en-us':lang;const list=voices.filter(v=>v.lang.toLowerCase().replace('_','-').startsWith(pre)&&!/Irina|Pavel/i.test(v.name));for(const re of VOICE_PREF[lang]||[]){const v=list.find(x=>re.test(x.name));if(v)return v;}return list[0]||null;};
@@ -139,7 +140,7 @@ const play=async ctl=>{
  if(it.kind==='yt'){big(false);now(it.label,it.text);const p=await getP();if(!cur||cur.ctl!==ctl)return;const me=cur;
   me.started=false;onEnded=()=>{if(cur===me&&me.started)finish();};p.loadVideoById({videoId:it.vid,startSeconds:it.a,endSeconds:it.b});me.b=it.b;me.a=it.a;
   me.iv=setInterval(()=>{if(cur!==me)return clearInterval(me.iv);try{const ct=p.getCurrentTime();if(me.started&&ct>=it.a-1&&ct>=it.b-0.05){p.pauseVideo();finish();}}catch(e){}},60);}
- else{big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
+ else{if(!voices.length)loadV();if(voices.length&&!pickVoice(it.lang)){const msg=NOVOICE[it.lang]||NOVOICE.uk;setCtl(ctl,null);cur=null;big(true,it.label,msg);now('No '+it.label+' voice on this device',msg);return;}big(true,it.label,it.text);now(it.label,it.text);speakFrom(cur,0);}
 };
 const pause=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='playing')return;cur.state='paused';try{speechSynthesis.pause();}catch(e){}setCtl(cur.ctl,'paused');now('Paused',cur.txt);};
 const resume=()=>{if(!cur||cur.kind!=='tts'||cur.state!=='paused')return;cur.state='playing';setCtl(cur.ctl,'playing');now(LBL[cur.lang]||'',cur.txt);try{speechSynthesis.resume();}catch(e){}const me=cur;setTimeout(()=>{if(cur===me&&me.state==='playing'&&!speechSynthesis.speaking)speakFrom(me,me.pos||0);},400);};

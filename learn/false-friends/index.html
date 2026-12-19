@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>False friends — Sunshine Translation Services</title>
+<meta name="description" content="Free study aid: words that look alike in English, Russian and Ukrainian but mean something else. Browse them or take the quiz.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#14203a;--soft:#4b5873;--line:#e2e7f0;--pale:#f4f6fa;--blue:#2f69c2;--deep:#0f2552;--ok:#1f7a4d;--bad:#b3261e;--sun:#f2b632}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:#fff;color:var(--ink);font:16.5px/1.6 Inter,system-ui,sans-serif}
+h1,h2,h3{font-family:"Cormorant Garamond",Georgia,serif;font-weight:700;line-height:1.08;margin:0 0 .4em}
+h1{font-size:clamp(36px,4.4vw,54px)}
+.band{padding:clamp(32px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:auto}
+.hero{background:radial-gradient(120% 90% at 85% 10%,#1e4b9a 0,var(--deep) 60%);color:#fff}
+.hero p{color:#d3ddf2;max-width:46em;font-size:18px;margin:0}
+.row{display:flex;flex-wrap:wrap;gap:12px 18px;align-items:center;margin:0 0 18px}
+.seg{display:inline-flex;flex-wrap:wrap;background:var(--pale);border:1px solid var(--line);border-radius:22px;padding:3px}
+.seg button{border:0;background:none;font:600 14px Inter,sans-serif;color:var(--soft);padding:7px 14px;border-radius:999px;cursor:pointer;min-height:38px}
+.seg button[aria-pressed=true]{background:var(--blue);color:#fff}
+.chk{display:inline-flex;gap:8px;align-items:center;font-size:14.5px;color:var(--soft);cursor:pointer}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:14px}
+.ff{border:1px solid var(--line);border-radius:14px;padding:16px 18px;background:#fff}
+.ff .w{font:700 24px/1.15 "Cormorant Garamond",serif}
+.ff .tag{display:inline-block;font:600 11px/1 Inter,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--blue);background:var(--pale);border-radius:999px;padding:4px 8px;margin-left:6px;vertical-align:middle}
+.ff dl{margin:10px 0 0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.ff dt{color:var(--soft);font-size:13px;font-weight:600;padding-top:2px}
+.ff dd{margin:0}
+.ff .no{color:var(--bad);text-decoration:line-through;text-decoration-thickness:1px}
+.quiz{border:1px solid var(--line);border-radius:16px;padding:26px;max-width:720px;box-shadow:0 6px 24px rgba(20,40,90,.06)}
+.quiz .q{font-size:15px;color:var(--soft);margin:0 0 6px}
+.quiz .qw{font:700 38px/1.1 "Cormorant Garamond",serif;margin:0 0 18px}
+.opts{display:grid;gap:10px}
+.opts button{text-align:left;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;font:500 16px Inter,sans-serif;color:var(--ink);cursor:pointer}
+.opts button:hover:not(:disabled){border-color:var(--blue)}
+.opts button.right{border-color:var(--ok);background:#ecf7f1}
+.opts button.wrong{border-color:var(--bad);background:#fdeeee}
+.fb{margin-top:16px;min-height:24px;font-size:15.5px}
+.b{display:inline-flex;align-items:center;min-height:42px;padding:0 18px;border-radius:999px;border:1px solid var(--blue);background:var(--blue);color:#fff;font:600 15px Inter,sans-serif;cursor:pointer;margin-top:14px}
+.b[hidden]{display:none}
+.score{font-size:14px;color:var(--soft);margin-top:10px}
+footer{font-size:14px;color:var(--soft)}
+</style></head>
+<body>
+<div id="sitenav"></div><script src="/learn/sitenav.js"></script>
+<header class="band hero"><div class="wrap">
+<h1 data-u="h1">False friends</h1>
+<p data-u="lead">Words that look like an English word but mean something else, and Russian and Ukrainian words that look alike but part ways. They trip up interpreters under pressure. Browse them, then test yourself.</p>
+</div></header>
+<main class="band"><div class="wrap">
+<div class="row"><span class="seg" id="pair"></span><span class="seg" id="mode"></span>
+<label class="chk"><input type="checkbox" id="court"> <span data-u="court">Court and legal words only</span></label></div>
+<div id="out" aria-live="polite"></div>
+</div></main>
+<footer class="band" style="padding-top:0"><div class="wrap" data-u="foot">A free study aid from Sunshine Translation Services. Meanings are the most common ones; context can change them, so check a dictionary for anything that matters.</div></footer>
+<script src="data.js"></script>
+<script>
+(function(){
+const D=window.STS_FF,$=id=>document.getElementById(id);
+const U={
+ en:{h1:'False friends',lead:'Words that look like an English word but mean something else, and Russian and Ukrainian words that look alike but part ways. They trip up interpreters under pressure. Browse them, then test yourself.',court:'Court and legal words only',foot:'A free study aid from Sunshine Translation Services. Meanings are the most common ones; context can change them, so check a dictionary for anything that matters.',
+  pairs:{ru:'English ↔ Russian',uk:'English ↔ Ukrainian',ruuk:'Russian ↔ Ukrainian'},modes:{browse:'Browse',quiz:'Quiz'},
+  notm:'Not',means:'Means',say:'For that, say',ukm:'Ukrainian',rum:'Russian',legal:'legal',q:'What does this word mean?',qru:'Russian word',quk:'Ukrainian word',right:'Right.',wrong:'Not quite.',next:'Next word',score:'Score',none:'No words match this filter.'},
+ ru:{h1:'Ложные друзья переводчика',lead:'Слова, похожие на английские, но означающие другое, а также русские и украинские слова, которые выглядят одинаково, но расходятся по смыслу. Под давлением на них спотыкаются даже опытные переводчики. Просмотрите их, а затем проверьте себя.',court:'Только судебные и юридические слова',foot:'Бесплатное учебное пособие от Sunshine Translation Services. Приведены самые распространённые значения; контекст может их менять, поэтому в важных случаях сверяйтесь со словарём.',
+  pairs:{ru:'Английский ↔ русский',uk:'Английский ↔ украинский',ruuk:'Русский ↔ украинский'},modes:{browse:'Список',quiz:'Тест'},
+  notm:'Не',means:'Значит',say:'Вместо этого',ukm:'Украинский',rum:'Русский',legal:'юр.',q:'Что означает это слово?',qru:'Русское слово',quk:'Украинское слово',right:'Верно.',wrong:'Не совсем.',next:'Следующее слово',score:'Счёт',none:'Нет слов по этому фильтру.'},
+ uk:{h1:'Хибні друзі перекладача',lead:'Слова, схожі на англійські, але з іншим значенням, а також російські й українські слова, що виглядають однаково, але мають різний зміст. Під тиском на них спотикаються навіть досвідчені перекладачі. Перегляньте їх, а потім перевірте себе.',court:'Лише судові та юридичні слова',foot:'Безкоштовний навчальний посібник від Sunshine Translation Services. Наведено найпоширеніші значення; контекст може їх змінювати, тож у важливих випадках звіряйтеся зі словником.',
+  pairs:{ru:'Англійська ↔ російська',uk:'Англійська ↔ українська',ruuk:'Російська ↔ українська'},modes:{browse:'Список',quiz:'Тест'},
+  notm:'Не',means:'Означає',say:'Натомість',ukm:'Українська',rum:'Російська',legal:'юр.',q:'Що означає це слово?',qru:'Російське слово',quk:'Українське слово',right:'Правильно.',wrong:'Не зовсім.',next:'Наступне слово',score:'Рахунок',none:'Немає слів за цим фільтром.'}
+};
+let ui='en';try{ui=localStorage.getItem('stsLang')||'en'}catch(e){}
+let pickI=-1,pair='ru',mode='browse',court=false,cur=null,good=0,tries=0,answered=false;
+const T=k=>(U[ui]||U.en)[k],esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+function items(){
+ if(pair==='ruuk')return D.ruuk.filter(x=>!court||x.court);
+ return D.en.filter(x=>!(pair==='uk'&&x.onlyRu)&&(!court||x.court));
+}
+function bar(){
+ $('pair').innerHTML=Object.keys(U.en.pairs).map(k=>'<button type="button" data-p="'+k+'" aria-pressed="'+(k===pair)+'">'+T('pairs')[k]+'</button>').join('');
+ $('mode').innerHTML=Object.keys(U.en.modes).map(k=>'<button type="button" data-m="'+k+'" aria-pressed="'+(k===mode)+'">'+T('modes')[k]+'</button>').join('');
+ document.documentElement.lang=ui;document.querySelectorAll('[data-u]').forEach(n=>{const v=T(n.dataset.u);if(v)n.textContent=v;});
+}
+function browse(){
+ const L=items();if(!L.length){$('out').innerHTML='<p>'+T('none')+'</p>';return;}
+ $('out').innerHTML='<div class="grid">'+L.map(x=>{
+  if(pair==='ruuk')return '<div class="ff"><div class="w" lang="uk">'+esc(x.uk)+(x.court?'<span class="tag">'+T('legal')+'</span>':'')+'</div><dl><dt>'+T('ukm')+'</dt><dd>'+esc(x.ukm)+'</dd><dt>'+T('rum')+'</dt><dd><span lang="ru">'+esc(x.ru)+'</span>: '+esc(x.rum)+'</dd></dl></div>';
+  return '<div class="ff"><div class="w" lang="'+pair+'">'+esc(x.w[pair])+(x.court?'<span class="tag">'+T('legal')+'</span>':'')+'</div><dl><dt>'+T('notm')+'</dt><dd class="no">'+esc(x.looks)+'</dd><dt>'+T('means')+'</dt><dd>'+esc(x.means)+'</dd><dt>'+T('say')+'</dt><dd lang="'+pair+'">'+esc(x.say[pair])+'</dd></dl></div>';
+ }).join('')+'</div>';
+}
+function newQ(){
+ const L=items();if(!L.length){$('out').innerHTML='<p>'+T('none')+'</p>';return;}
+ const x=L[Math.floor(Math.random()*L.length)];answered=false;pickI=-1;
+ if(pair==='ruuk'){
+  const useUk=Math.random()<.5;const others=D.ruuk.filter(y=>y!==x);const r=others[Math.floor(Math.random()*others.length)];
+  cur={label:useUk?T('quk'):T('qru'),word:useUk?x.uk:x.ru,lang:useUk?'uk':'ru',right:useUk?x.ukm:x.rum,opts:shuffle([useUk?x.ukm:x.rum,useUk?x.rum:x.ukm,useUk?r.ukm:r.rum]),x:x};
+ }else{
+  const others=D.en.filter(y=>y!==x);const r=others[Math.floor(Math.random()*others.length)];
+  cur={label:'',word:x.w[pair],lang:pair,right:x.means,opts:shuffle([x.means,x.looks,r.means]),x:x};
+ }
+ drawQ();
+}
+function explain(){const x=cur.x;
+ if(pair==='ruuk')return '<span lang="uk">'+esc(x.uk)+'</span> ('+T('ukm')+'): '+esc(x.ukm)+' · <span lang="ru">'+esc(x.ru)+'</span> ('+T('rum')+'): '+esc(x.rum);
+ return T('means')+': '+esc(x.means)+'. '+T('notm')+' “'+esc(x.looks)+'”: '+T('say')+' <span lang="'+pair+'">'+esc(x.say[pair])+'</span>.';}
+function drawQ(){
+ $('out').innerHTML='<div class="quiz"><p class="q">'+(cur.label?esc(pair==='ruuk'?(cur.lang==='uk'?T('quk'):T('qru')):cur.label)+' · ':'')+T('q')+'</p><div class="qw" lang="'+cur.lang+'">'+esc(cur.word)+'</div><div class="opts">'+cur.opts.map((o,i)=>'<button type="button" data-o="'+i+'">'+esc(o)+'</button>').join('')+'</div><div class="fb" id="fb"></div><button class="b" id="nx" type="button" hidden>'+T('next')+' →</button><div class="score">'+(tries?T('score')+': '+good+' / '+tries:'')+'</div></div>';
+ if(answered)showAns();
+}
+function showAns(){const ok=cur.opts[pickI]===cur.right;
+ document.querySelectorAll('.opts button').forEach(x=>{x.disabled=true;const i=+x.dataset.o;if(cur.opts[i]===cur.right)x.classList.add('right');else if(i===pickI)x.classList.add('wrong');});
+ $('fb').innerHTML='<b style="color:'+(ok?'var(--ok)':'var(--bad)')+'">'+(ok?T('right'):T('wrong'))+'</b> '+explain();$('nx').hidden=false;}
+function render(){bar();if(mode==='browse')browse();else newQ();}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.p){pair=b.dataset.p;render();return;}
+ if(b.dataset.m){mode=b.dataset.m;render();return;}
+ if(b.id==='nx'){newQ();return;}
+ if(b.dataset.o!==undefined&&!answered){answered=true;pickI=+b.dataset.o;tries++;if(cur.opts[pickI]===cur.right)good++;showAns();document.querySelector('.score').textContent=T('score')+': '+good+' / '+tries;}
+});
+$('court').addEventListener('change',e=>{court=e.target.checked;render();});
+document.addEventListener('stslang',e=>{ui=e.detail;bar();if(mode==='browse')browse();else drawQ();});
+render();
+})();
+</script>
+</body></html>

@@ -140,7 +140,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 
 <nav><div class="wrap">
 <a class="logo" href="/"><svg width="46" height="46" viewBox="0 4 96 80" aria-hidden="true"><path d="M14 62 A34 34 0 0 1 82 62 Z" fill="#f2b632"/><line x1="87.4" y1="55.1" x2="103.1" y2="52.3" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="82.6" y1="42.0" x2="96.5" y2="34.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="73.7" y1="31.4" x2="84.0" y2="19.1" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="61.7" y1="24.4" x2="67.2" y2="9.4" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="48.0" y1="22.0" x2="48.0" y2="6.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="34.3" y1="24.4" x2="28.8" y2="9.4" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="22.3" y1="31.4" x2="12.0" y2="19.1" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="13.4" y1="42.0" x2="-0.5" y2="34.0" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="8.6" y1="55.1" x2="-7.1" y2="52.3" stroke="#2f69c2" stroke-width="5" stroke-linecap="round"/><line x1="4" y1="70" x2="92" y2="70" stroke="#2f69c2" stroke-width="4" stroke-linecap="round"/></svg><span><b>Sunshine Translation Services</b><small data-i="lg">Certified translation · Notary</small></span></a>
-<div class="links"><a href="#services" data-i="n1">Services</a><a href="#samples" data-i="n6">Samples</a><a href="#how" data-i="n2">How it works</a><a href="#faq" data-i="n4">FAQ</a></div>
+<div class="links"><a href="#services" data-i="n1">Services</a><a href="#samples" data-i="n6">Samples</a><a href="#how" data-i="n2">How it works</a></div>
 <div class="lang" role="radiogroup" aria-label="Language" id="lang"><span class="thumb" aria-hidden="true"></span><button id="l-en" role="radio" aria-checked="true" lang="en" title="English"><span>EN</span><svg class="flag" viewBox="0 0 19 10" aria-hidden="true"><rect y="0.000" width="19" height="0.789" fill="#b22234"/><rect y="0.769" width="19" height="0.789" fill="#fff"/><rect y="1.538" width="19" height="0.789" fill="#b22234"/><rect y="2.308" width="19" height="0.789" fill="#fff"/><rect y="3.077" width="19" height="0.789" fill="#b22234"/><rect y="3.846" width="19" height="0.789" fill="#fff"/><rect y="4.615" width="19" height="0.789" fill="#b22234"/><rect y="5.385" width="19" height="0.789" fill="#fff"/><rect y="6.154" width="19" height="0.789" fill="#b22234"/><rect y="6.923" width="19" height="0.789" fill="#fff"/><rect y="7.692" width="19" height="0.789" fill="#b22234"/><rect y="8.462" width="19" height="0.789" fill="#fff"/><rect y="9.231" width="19" height="0.789" fill="#b22234"/><rect width="7.6" height="5.385" fill="#3c3b6e"/></svg></button><button id="l-ru" role="radio" aria-checked="false" lang="ru" title="Русский"><span>РУС</span><svg class="flag" viewBox="0 0 15 10" aria-hidden="true"><rect width="15" height="10" fill="#fff"/><rect y="3.33" width="15" height="3.34" fill="#0039a6"/><rect y="6.67" width="15" height="3.33" fill="#d52b1e"/></svg></button><button id="l-uk" role="radio" aria-checked="false" lang="uk" title="Українська"><span>УКР</span><svg class="flag" viewBox="0 0 15 10" aria-hidden="true"><rect width="15" height="5" fill="#0057b7"/><rect y="5" width="15" height="5" fill="#ffd700"/></svg></button></div>
 </div></nav>
 
@@ -229,7 +229,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 <div><h2 data-i="g1">100% Acceptance Guarantee on our translations</h2><p data-i="g2">We stand behind our work. If the requesting agency does not accept a translation we prepared, we correct it and certify it again at no charge, including any changes the agency asks for.</p><small data-i="g3">Applies when the translation, its format or its certification is the reason it was not accepted.</small></div>
 </div></section>
 
-<section class="band" id="faq" data-view="faq"><div class="wrap faqw">
+<section class="band" id="faq" data-view="off"><div class="wrap faqw">
 <h2 data-i="f0">Questions</h2>
 <div id="faqs"></div>
 </div></section>
@@ -249,7 +249,7 @@ dialog button{position:absolute;top:8px;right:8px;width:44px;height:44px;border-
 </form>
 </div></section>
 
-<section class="band ctab" data-view="services samples how faq"><div class="wrap">
+<section class="band ctab" data-view="services samples how"><div class="wrap">
 <div><h2 data-i="c1">Ready to start?</h2><p data-i="c2">Send photos of your documents, and we'll reply with the price and timing — free, with no obligation.</p></div>
 <a class="cta" href="#quote" data-i="hc">Get a free quote</a>
 </div></section>
@@ -446,7 +446,7 @@ render(start);
 <script>
 /* Each part of the site is its own page: the address (#about, #services…) decides which sections show. */
 (function(){
-const MAP={'':'home','#top':'home','#about':'home','#services':'services','#realestate':'services','#samples':'samples','#how':'how','#faq':'faq','#quote':'quote'};
+const MAP={'':'home','#top':'home','#about':'home','#services':'services','#realestate':'services','#samples':'samples','#how':'how','#faq':'home','#quote':'quote'};
 const show=()=>{const h=location.hash,v=MAP[h]||'home';
  document.querySelectorAll('[data-view]').forEach(el=>{el.hidden=!el.dataset.view.split(' ').includes(v);});
  document.querySelectorAll('nav .links a').forEach(a=>a.removeAttribute('aria-current'));

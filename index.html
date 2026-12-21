@@ -173,6 +173,7 @@ nav .lang button{font-size:15px!important;min-width:46px!important}
 .hero .join{font-family:"STS Logo","Cormorant Garamond",serif!important;font-style:normal!important;font-weight:400!important;-webkit-text-stroke:.45px currentColor;letter-spacing:.02em;font-size:23px}
 @media(max-width:720px){.hero .join{font-size:22px}}
 .hero .join{font-size:27px!important}@media(max-width:720px){.hero .join{font-size:25px!important}}@media(max-width:374px){.hero .join{font-size:22px!important}}
+@media(max-width:720px){nav .lang{align-self:flex-start;margin-top:2px}nav .logo small{width:max-content;white-space:nowrap}}
 </style>
 </head>
 <body>
@@ -494,6 +495,18 @@ const show=()=>{const h=location.hash,v=MAP[h]||'home';
  const go=()=>{if(t)t.scrollIntoView();else window.scrollTo(0,0)};go();requestAnimationFrame(go);};
 addEventListener('hashchange',show);show();addEventListener('load',()=>{const h=location.hash;if(h!=='#realestate'&&h!=='#about')window.scrollTo(0,0)});
 })();
+</script>
+<script>
+/* phone top bar: make the subtitle as large as fits beside the language switch (same size in every language) */
+(function(){var L=["Certified translation","SC Notary Public","Сертифицированный перевод","Нотариус (SC Notary Public)","Сертифікований переклад","Нотаріус (SC Notary Public)"];
+var cv=document.createElement('canvas').getContext('2d');
+function fit(){var sm=document.querySelector('nav .logo small'),lg=document.querySelector('nav .lang');if(!sm||!lg)return;
+if(innerWidth>720){sm.style.removeProperty('font-size');return}
+var cs=getComputedStyle(sm);cv.font=cs.fontWeight+' 10px '+cs.fontFamily;
+var w=0;L.forEach(function(t){w=Math.max(w,cv.measureText(t).width)});
+var sr=sm.getBoundingClientRect(),lr=lg.getBoundingClientRect(),nw=document.querySelector('nav .wrap'),nr=nw.getBoundingClientRect(),pr=parseFloat(getComputedStyle(nw).paddingRight)||0;var avail=(sr.top>=lr.bottom-1?nr.right-pr:lr.left-8)-sr.left;
+var px=Math.max(10,Math.min(15.5,Math.floor(avail/w*100)/10));sm.style.setProperty('font-size',px+'px','important');}
+addEventListener('resize',fit);addEventListener('load',fit);if(document.fonts)document.fonts.ready.then(fit);fit();})();
 </script>
 </body>
 </html>

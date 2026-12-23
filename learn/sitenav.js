@@ -15,8 +15,8 @@ function render(l){if(LANGS.indexOf(l)<0)l='en';var d=T[l]||{};fl.textContent=d.
  LANGS.forEach(function(x){var b=nav.querySelector('#l-'+x);if(b)b.setAttribute('aria-checked',x===l);});
  try{localStorage.setItem('stsLang',l)}catch(e){}
  setH();
- /* the learning tools themselves are in English, Russian and Ukrainian: German readers get them in English */
- document.dispatchEvent(new CustomEvent('stslang',{detail:l==='de'?'en':l}));}
+ /* a page lists its languages in <html data-langs>; others get English (tools without German yet) */
+ var ok=(document.documentElement.getAttribute('data-langs')||'en ru uk').split(' ');document.dispatchEvent(new CustomEvent('stslang',{detail:ok.indexOf(l)>-1?l:'en'}));}
 LANGS.forEach(function(x){var b=nav.querySelector('#l-'+x);if(b)b.addEventListener('click',function(){render(x)});});
 nav.querySelector('#lang').addEventListener('keydown',function(e){var l=LANGS[+getComputedStyle(this).getPropertyValue('--i')||0],i=LANGS.indexOf(l),n=null;if(e.key==='ArrowRight')n=LANGS[(i+1)%4];if(e.key==='ArrowLeft')n=LANGS[(i+3)%4];if(n){e.preventDefault();render(n);nav.querySelector('#l-'+n).focus();}});
 var l='en';try{l=localStorage.getItem('stsLang')||'en'}catch(e){}

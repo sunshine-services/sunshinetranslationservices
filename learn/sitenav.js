@@ -7,23 +7,24 @@ function keepPlace(fn){
   var nav=document.querySelector('nav.sitenav'),off=nav&&/sticky|fixed/.test(getComputedStyle(nav).position)?nav.getBoundingClientRect().bottom:0;
   var html=document.documentElement,sb=html.style.scrollBehavior;html.style.scrollBehavior='auto';
   if(window.scrollY<=0){fn();html.style.scrollBehavior=sb;return;}
+  if(window.scrollY+innerHeight>=html.scrollHeight-2){fn();var tb=Date.now();(function bot(){window.scrollTo(0,html.scrollHeight);if(Date.now()-tb<1200)requestAnimationFrame(bot);else html.style.scrollBehavior=sb})();return;}
   var mid=off+(innerHeight-off)/2,a=null;
   var P=document.elementsFromPoint?document.elementsFromPoint(innerWidth/2,mid):[];
   for(var q=0;q<P.length;q++){var rr=P[q].getBoundingClientRect();if(P[q]===html||P[q]===document.body)break;if(rr.height>0&&rr.height<innerHeight*.6&&!(nav&&nav.contains(P[q]))){a=P[q];break}}
   if(!a){var bh=1e9,L=document.querySelectorAll('main h1,main h2,main h3,main p,main li,main img,main label,main button,main input,main textarea,main summary,header.band h1,header.band p,footer');
   for(var i=0;i<L.length;i++){var r=L[i].getBoundingClientRect();if(!r.height)continue;if(r.top<=mid&&r.bottom>=mid&&r.height<bh){a=L[i];bh=r.height}else if(!a&&r.top>mid){a=L[i];break}}}
-  var chain=[];for(var n=a;n&&n!==document.body;n=n.parentElement)chain.push([n,n.getBoundingClientRect().top,n.parentElement?Array.prototype.indexOf.call(n.parentElement.children,n):0]);
+  var chain=[];for(var n=a;n&&n!==document.body;n=n.parentElement)chain.push([n,n.getBoundingClientRect().top,n.parentElement?Array.prototype.indexOf.call(n.parentElement.children,n):0,n.tagName]);
   var H0=html.scrollHeight;
   fn();
   if(html.scrollHeight<H0){html.style.minHeight=H0+'px';var rel=function(){var y=window.scrollY;html.style.minHeight='';if(y+innerHeight>html.scrollHeight){html.style.minHeight=H0+'px'}else{removeEventListener('scroll',rel)}};addEventListener('scroll',rel,{passive:true})}
-  function fix(){var ok=function(e){return e.isConnected&&e.getClientRects().length};for(var k=0;k<chain.length;k++){if(!ok(chain[k][0]))continue;var el=chain[k][0],lv=k;for(var j=k-1;j>=0;j--){var c=el.children[chain[j][2]];if(!c||!c.getClientRects().length)break;el=c;lv=j}var d=el.getBoundingClientRect().top-chain[lv][1];if(Math.abs(d)>.5)window.scrollBy(0,d);return}}
+  function fix(){var ok=function(e){return e.isConnected&&e.getClientRects().length};for(var k=0;k<chain.length;k++){if(!ok(chain[k][0]))continue;var el=chain[k][0],lv=k;for(var j=k-1;j>=0;j--){var c=el.children[chain[j][2]];if(!c||c.tagName!==chain[j][3]||!c.getClientRects().length)break;el=c;lv=j}var d=el.getBoundingClientRect().top-chain[lv][1];if(Math.abs(d)>.5)window.scrollBy(0,d);return}}
   fix();
   var t0=Date.now(),stop=false,ev=['wheel','touchstart','keydown','mousedown'];
   function cancel(){stop=true}
   ev.forEach(function(x){addEventListener(x,cancel,{passive:true})});
   (function loop(){if(stop||Date.now()-t0>1200){ev.forEach(function(x){removeEventListener(x,cancel)});html.style.scrollBehavior=sb;return}fix();requestAnimationFrame(loop)})();
 }
-var st=document.createElement('style');st.textContent=CSS+'.sitefoot{text-align:center;padding:18px 16px 26px;font:400 13px/1.5 Inter,system-ui,sans-serif;background:#0f2552;color:#d6deee}.sitefoot a{color:inherit}';document.head.appendChild(st);
+var st=document.createElement('style');st.textContent=CSS+'.sitefoot{text-align:center;padding:18px 16px 26px;font:400 13px/1.5 Inter,system-ui,sans-serif;background:#0f2552;color:#d6deee}.sitefoot a{color:inherit}@media(max-width:600px){.sitefoot{box-sizing:content-box;min-height:39px}}';document.head.appendChild(st);
 var slot=document.getElementById('sitenav');var tmp=document.createElement('div');tmp.innerHTML=HTML;var nav=tmp.firstChild;
 if(slot)slot.replaceWith(nav);else document.body.insertBefore(nav,document.body.firstChild);
 var ft=document.createElement('footer');ft.className='sitefoot';ft.innerHTML='\u00a9 2022\u20132026 Sunshine Translation Services, <a href="/learn/" data-i="n7">Learning tools</a>';

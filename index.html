@@ -185,7 +185,7 @@ nav .lang button{font-size:15px!important;min-width:46px!important}
 @media(max-width:720px){nav .lang{align-self:flex-start;margin-top:2px}@media(max-width:600px){nav .lang button{min-width:34px!important;padding:3px 3px 4px!important;font-size:12.5px!important}}
 nav .logo small{width:max-content;white-space:nowrap}}
 .vc{display:inline-flex;align-items:center;gap:8px;margin-top:14px;padding:10px 18px;min-height:44px;border-radius:999px;border:2px solid #f2b632;color:var(--ink)!important;font-weight:600;text-decoration:none}.vc:hover{background:#f2b63222}.vc svg{color:#e8951c}
-nav .logo>span{display:flex!important;flex-direction:column;align-items:flex-start}nav .logo .hm,nav .logo .hm span{display:inline-flex!important;align-items:center;gap:4px;font:600 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;color:inherit;opacity:.7;margin-top:3px;white-space:nowrap}nav .logo .hm svg{width:12px!important;height:12px!important;flex:none}nav .logo:hover .hm,nav .logo:focus-visible .hm{opacity:1;text-decoration:underline}</style>
+nav .logo>span{display:flex!important;flex-direction:column;align-items:flex-start}nav .logo .hm,nav .logo .hm span{display:inline-flex!important;align-items:center;gap:4px;font:600 11px/1.2 Inter,system-ui,sans-serif!important;letter-spacing:.05em;text-transform:uppercase;color:inherit;opacity:.7;margin-top:3px;white-space:nowrap}nav .logo .hm svg{width:12px!important;height:12px!important;flex:none}nav .logo:hover .hm,nav .logo:focus-visible .hm{opacity:1;text-decoration:underline}.sitefoot{text-align:center;padding:18px 16px 26px;font:400 13px/1.5 Inter,system-ui,sans-serif;background:#0f2552;color:#d6deee}.sitefoot a{color:inherit}</style>
 <style>/* Readability */
 .links a:nth-child(2){background:#0b7a6b}.links a:nth-child(3){background:#a65609}
 #l-uk:not([aria-checked=true]){color:light-dark(#a84f00,#ff9a3c)}
@@ -308,13 +308,6 @@ nav .logo>span{display:flex!important;flex-direction:column;align-items:flex-sta
 
 
 
-<footer class="band" style="padding-block:32px"><div class="wrap">
-<div><strong style="color:#fff">Sunshine Translation Services</strong><br><span data-i="ft1">South Carolina · Serving clients nationwide since 2022</span></div>
-<div data-i="ft2">Certified translation · SC Notary Public · Apostille · Powers of attorney · Interpreting</div>
-<div><span data-i="ft3">Affiliate:</span> <a href="https://sunshinerealtycharleston.com/" style="color:inherit">Sunshine Realty</a> · <a href="/learn/" style="color:inherit" data-i="n7">Learning tools</a></div>
-<div><span data-i="dcd">Digital business cards:</span> <a href="/julia/" style="color:inherit" data-i="nj2">Julia</a> · <a href="https://sunshinerealtycharleston.com/matt/" style="color:inherit" data-i="nm2">Matt</a></div>
-<div>© 2022–2026 Sunshine Translation Services</div>
-</div></footer>
 
 <dialog id="zoom"><button id="zclose" aria-label="Close">×</button><img id="zimg" alt="" draggable="false"></dialog>
 
@@ -579,5 +572,7 @@ addEventListener('hashchange',show);show();addEventListener('load',()=>{const h=
 </script>
 
 <section class="legal legal-notice" aria-label="Legal notice"><div class="wrap"><p lang="en"><b>Notice:</b> I am not an attorney licensed to practice law in the State of South Carolina, and I may not give legal advice or accept fees for legal advice.</p><p lang="ru"><b>Уведомление:</b> я не являюсь адвокатом с лицензией на юридическую практику в штате Южная Каролина и не могу давать юридические консультации или принимать оплату за юридические консультации.</p><p lang="uk"><b>Повідомлення:</b> я не є адвокатом із ліцензією на юридичну практику в штаті Південна Кароліна і не можу надавати юридичні консультації або приймати оплату за юридичні консультації.</p><p lang="de"><b>Hinweis:</b> Ich bin kein in South Carolina zugelassener Rechtsanwalt und darf weder Rechtsberatung erteilen noch Honorare für Rechtsberatung annehmen.</p></div></section>
+<footer class="sitefoot">© 2022–2026 Sunshine Translation Services, <a href="/learn/">Learning tools</a></footer>
+<script>(function(){var a=document.querySelector('.sitefoot a'),T={ru:'Обучение',uk:'Навчання',de:'Lernangebote'};function u(l){a.textContent=T[l]||'Learning tools'}try{u(localStorage.getItem('stsLang'))}catch(e){}['en','ru','uk','de'].forEach(function(x){var b=document.getElementById('l-'+x);if(b)b.addEventListener('click',function(){u(x)})});})();</script>
 </body>
 </html>

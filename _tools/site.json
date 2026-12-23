@@ -7,7 +7,7 @@
   "de"
  ],
  "lang_key": "stsLang",
- "max_kb": 170,
+ "max_kb": 210,
  "partials": [],
  "versioned": [
   "/learn/sitenav.js",
@@ -18,5 +18,43 @@
  "same_in_all_languages": [
   "hl2"
  ],
- "skip_browser": []
+ "skip_browser": [],
+ "localize": {
+  "pages": [
+   "index.html"
+  ],
+  "base": "text",
+  "locale": {
+   "ru": "ru_RU",
+   "uk": "uk_UA",
+   "de": "de_DE"
+  },
+  "cross": {
+   "sunshinerealtycharleston.com": [
+    "/",
+    "/services.html",
+    "/home-search.html",
+    "/records-research.html",
+    "/contact.html",
+    "/georgetown/",
+    "/georgetown/ask/"
+   ]
+  },
+  "seo": {
+   "index.html": {
+    "ru": [
+     "Сертифицированный перевод с русского, украинского и немецкого | Sunshine Translation Services, SC",
+     "Сертифицированные переводы с русского, украинского, немецкого и английского для USCIS, судов, консульств и апостиля, а также услуги нотариуса в Южной Каролине. Бесплатный расчёт стоимости; гарантия принятия перевода."
+    ],
+    "uk": [
+     "Сертифікований переклад з української, російської та німецької | Sunshine Translation Services, SC",
+     "Сертифіковані переклади з української, російської, німецької та англійської для USCIS, судів, консульств і апостиля, а також послуги нотаріуса в Південній Кароліні. Безкоштовний розрахунок вартості; гарантія прийняття перекладу."
+    ],
+    "de": [
+     "Beglaubigte Übersetzungen Russisch, Ukrainisch, Deutsch | Sunshine Translation Services, SC",
+     "Beglaubigte Übersetzungen Russisch, Ukrainisch, Deutsch und Englisch für USCIS, Gerichte, Konsulate und Apostillen sowie Notarleistungen in South Carolina. Kostenloses Angebot; Annahmegarantie."
+    ]
+   }
+  }
+ }
 }

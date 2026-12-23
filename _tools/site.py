@@ -3,7 +3,8 @@
 
 Run from the repository root (folders starting with "_" are never published by GitHub Pages):
 
-    python3 _tools/site.py sync     # copy _partials/ into every page, stamp script versions
+    python3 _tools/site.py sync     # copy _partials/ into every page, stamp script versions,
+                                    # rebuild the /ru/ /uk/ /de/ language pages and the sitemap
     python3 _tools/site.py check    # pre-publish checks (links, languages, errors, privacy, weight)
 
 Needs: python3; for the browser checks also  pip install playwright && playwright install chromium
@@ -46,7 +47,134 @@ def sync():
         for p in pages():
             s = read(p); new = pat.sub('src="%s?v=%s"' % (script, v), s)
             if new != s: write(p, new); changed.append(p)
-    print('sync: updated', sorted(set(changed)) or 'nothing')
+    built = localize()
+    if built:   # language pages carry script versions too
+        for script in CFG.get('versioned', []):
+            v = short_hash(script.lstrip('/')); pat = re.compile(r'src="%s(\?v=[^"]*)?"' % re.escape(script))
+            for p in built:
+                s = read(p); new = pat.sub('src="%s?v=%s"' % (script, v), s)
+                if new != s: write(p, new)
+    print('sync: updated', sorted(set(changed + built)) or 'nothing')
+
+
+# ---------------------------------------------------------------- language pages
+# Search engines read the text that is in a page's HTML, so every language gets its own address:
+# /ru/services.html etc. They are snapshots of the English page after the language switch ran, with
+# their own title, description and canonical, hreflang links between all versions, and the English
+# text in window.EN_BASE so the in-page switch still works from them. Never edit them by hand:
+# change the English page or the dictionaries, then run sync.
+def _serve():
+    s = socket.socket(); s.bind(('127.0.0.1', 0)); port = s.getsockname()[1]; s.close()
+    class Q(SimpleHTTPRequestHandler):
+        def log_message(self, *a): pass
+    srv = ThreadingHTTPServer(('127.0.0.1', port), lambda *a, **k: Q(*a, directory=ROOT, **k))
+    threading.Thread(target=srv.serve_forever, daemon=True).start()
+    return srv, port
+
+def _url(p): return '/' + (p[:-len('index.html')] if p.endswith('index.html') else p)
+
+def localize():
+    L = CFG.get('localize')
+    if not L: return []
+    try:
+        from playwright.sync_api import sync_playwright
+    except ImportError:
+        print('  !! language pages not built: pip install playwright && playwright install chromium'); return []
+    others = [l for l in LANGS if l != 'en']
+    src = L['pages']
+    paths = {_url(p) for p in src}
+    base = 'https://' + HOST
+    def alt_block(p):
+        u = _url(p)
+        lines = ['<link rel="alternate" hreflang="en" href="%s%s">' % (base, u)]
+        lines += ['<link rel="alternate" hreflang="%s" href="%s/%s%s">' % (l, base, l, u) for l in others]
+        lines.append('<link rel="alternate" hreflang="x-default" href="%s%s">' % (base, u))
+        return '<!-- languages -->' + ''.join(lines) + '<!-- /languages -->'
+    # 1. the English pages point to their language versions
+    for p in src:
+        s = read(p)
+        s2 = re.sub(r'<!-- languages -->.*?<!-- /languages -->', '', s, flags=re.S)
+        s2 = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + alt_block(p), s2, count=1)
+        if s2 != s: write(p, s2)
+    def relink(h, l):
+        def fix(m):
+            u = m.group(2)
+            for host, ps in [(HOST, paths)] + [(k, set(v)) for k, v in L.get('cross', {}).items()]:
+                pre = '' if host == HOST else 'https://' + host
+                for lead in (['', 'https://' + host] if host == HOST else ['https://' + host]):
+                    if not u.startswith(lead + '/'): continue
+                    rest = u[len(lead):]
+                    path = re.split(r'[?#]', rest)[0]
+                    if path in ps or (path == '/index.html' and '/' in ps):
+                        return m.group(1) + lead + '/' + l + rest + '"'
+            return m.group(0)
+        return re.sub(r'(<a\b[^>]*?\bhref=")([^"]+)"', fix, h)
+    built = []
+    srv, port = _serve()
+    with sync_playwright() as pw:
+        b = pw.chromium.launch()
+        for p in src:
+            url = 'http://127.0.0.1:%d%s' % (port, _url(p))
+            def load(l):
+                ctx = b.new_context(locale='en-US', viewport={'width': 1200, 'height': 900})
+                ctx.add_init_script('try{localStorage.setItem(%r,%r)}catch(e){}' % (CFG['lang_key'], l))
+                ctx.route(re.compile(r'^(?!http://127\.0\.0\.1).*'), lambda r: r.abort())
+                pg = ctx.new_page(); pg.goto(url); pg.wait_for_timeout(700)
+                return ctx, pg
+            ctx, pg = load('en')
+            prop = 'innerHTML' if L.get('base', 'html') == 'html' else 'textContent'
+            en = pg.evaluate("(p)=>{const o={};document.querySelectorAll('[data-i]').forEach(n=>{if(!(n.dataset.i in o))o[n.dataset.i]=n[p]});return o}", prop)
+            ctx.close()
+            for l in others:
+                ctx, pg = load(l)
+                pg.evaluate("document.documentElement.removeAttribute('style')")
+                h = '<!DOCTYPE html>\n' + pg.evaluate('document.documentElement.outerHTML')
+                ctx.close()
+                seo = L['seo'].get(p, {}).get(l)
+                if not seo: print('  !! no title/description for %s [%s]' % (p, l))
+                loc = '/' + l + _url(p)
+                e = html.escape
+                h = re.sub(r'<html[^>]*>', '<html lang="%s" data-pl="%s">' % (l, l), h, count=1)
+                if seo:
+                    t, d = seo
+                    h = re.sub(r'<title>.*?</title>', lambda m: '<title>%s</title>' % e(t, False), h, count=1, flags=re.S)
+                    h = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m.group(1) + e(d), h, count=1)
+                    h = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m.group(1) + e(t), h, count=1)
+                    h = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m.group(1) + e(d), h, count=1)
+                h = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + base + loc, h, count=1)
+                h = re.sub(r'(<link rel="canonical" href=")[^"]*', lambda m: m.group(1) + base + loc, h, count=1)
+                h = re.sub(r'<meta property="og:locale"[^>]*>', '', h)
+                h = h.replace('<meta property="og:type"', '<meta property="og:locale" content="%s"><meta property="og:type"' % L['locale'][l], 1)
+                h = relink(h, l)
+                data = json.dumps(en, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+                h = h.replace('</head>', '<script>window.EN_BASE=%s</script></head>' % data, 1)
+                out = os.path.join(l, p)
+                os.makedirs(os.path.join(ROOT, os.path.dirname(out) or l), exist_ok=True)
+                old = read(out) if os.path.exists(os.path.join(ROOT, out)) else None
+                if h != old: write(out, h); built.append(out)
+        b.close()
+    srv.shutdown()
+    # 3. sitemap: every language version, each listing its alternates
+    sm = os.path.join(ROOT, 'sitemap.xml')
+    keep = []
+    if os.path.exists(sm):
+        for loc, lm in re.findall(r'<loc>([^<]+)</loc>\s*(?:<lastmod>([^<]*)</lastmod>)?', open(sm).read()):
+            u = loc.split(HOST, 1)[1]
+            if u in paths or any(u.startswith('/%s/' % l) for l in others): continue
+            keep.append((loc, lm))
+    today = time.strftime('%Y-%m-%d')
+    xs = ['<?xml version="1.0" encoding="UTF-8"?>',
+          '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">']
+    for p in src:
+        u = _url(p)
+        alts = ''.join('<xhtml:link rel="alternate" hreflang="%s" href="%s%s"/>' % (x, base, u if x == 'en' else '/' + x + u) for x in LANGS)
+        for l in LANGS:
+            xs.append('  <url><loc>%s%s</loc><lastmod>%s</lastmod>%s</url>' % (base, u if l == 'en' else '/' + l + u, today, alts))
+    for loc, lm in keep:
+        xs.append('  <url><loc>%s</loc>%s</url>' % (loc, '<lastmod>%s</lastmod>' % lm if lm else ''))
+    xs.append('</urlset>')
+    open(sm, 'w').write('\n'.join(xs) + '\n')
+    return built
 
 # ---------------------------------------------------------------- static checks
 PHONE = re.compile(r'(?<![\w/=.-])(?:\+?1[\s.-]?)?\(?\d{3}\)?[\s.-]\d{3}[\s.-]\d{4}(?![\w])')

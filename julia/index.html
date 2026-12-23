@@ -55,6 +55,11 @@ a:focus-visible{outline:3px solid #ffd21f;outline-offset:3px}
 </div>
 </main>
 <script>
+/* save log: tells the site's form script that the contact was saved (anonymous: card, language, device, referring site) */
+function cardLog(how){try{var u=navigator.userAgent,d=/iPhone|iPad|iPod/.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)?'iPhone/iPad':/Android/.test(u)?'Android':/Windows/.test(u)?'Windows':/Mac/.test(u)?'Mac':'Other';var r='';try{r=document.referrer?new URL(document.referrer).hostname:'direct'}catch(e){}var f=new FormData();f.append('event','card-save');f.append('card','Julia');f.append('how',how);f.append('lang',(navigator.language||'').slice(0,5));f.append('device',d);f.append('from',r||'direct');navigator.sendBeacon('https://script.google.com/macros/s/AKfycbwZ7ucaD4Xn64LQfxrj3tuMoM6WNJD6VsVWIiXQ70zXOThKeSREfRyUdkcLeKzKsKgZ/exec',f);}catch(e){}}
+document.getElementById('save').addEventListener('click',function(){cardLog('tapped Save')});
+</script>
+<script>
 /* show the card in the phone's language (English, Russian, Ukrainian or German) */
 (function(){var L=(navigator.languages&&navigator.languages[0]||navigator.language||'en').slice(0,2).toLowerCase();var D={"ru": {"ct": "Сертифицированные переводы", "role": "Директор · нотариус <span style=\"white-space:nowrap\">(SC Notary Public)</span>", "save": "Сохранить в контакты", "call": "Позвонить", "email": "Написать", "web": "Сайт", "ru": "Русский", "uk": "Украинский", "en": "Английский", "de": "Немецкий"}, "uk": {"ct": "Сертифіковані переклади", "role": "Директор · нотаріус <span style=\"white-space:nowrap\">(SC Notary Public)</span>", "save": "Зберегти в контакти", "call": "Зателефонувати", "email": "Написати", "web": "Сайт", "ru": "Російська", "uk": "Українська", "en": "Англійська", "de": "Німецька"}, "de": {"ct": "Beglaubigte Übersetzungen", "role": "Geschäftsführerin · Notarin <span style=\"white-space:nowrap\">(SC Notary Public)</span>", "save": "In Kontakten speichern", "call": "Anrufen", "email": "E-Mail", "web": "Website", "ru": "Russisch", "uk": "Ukrainisch", "en": "Englisch", "de": "Deutsch"}};var d=D[L];if(!d)return;document.documentElement.lang=L;
 document.querySelectorAll('[data-t]').forEach(function(e){var v=d[e.getAttribute('data-t')];if(v!=null)e.innerHTML=v;});})();
@@ -62,7 +67,7 @@ document.querySelectorAll('[data-t]').forEach(function(e){var v=d[e.getAttribute
 <script>
 /* iPhone/iPad: open the "add contact" screen right away, once per visit */
 (function(){try{var ios=/iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
-if(ios&&!sessionStorage.getItem('jp-vcf')){sessionStorage.setItem('jp-vcf','1');setTimeout(function(){location.href='julia-pipkin.vcf'},700);}}catch(e){}})();
+if(ios&&!sessionStorage.getItem('jp-vcf')){sessionStorage.setItem('jp-vcf','1');setTimeout(function(){cardLog('opened card (iPhone)');location.href='julia-pipkin.vcf'},700);}}catch(e){}})();
 </script>
 </body>
 </html>

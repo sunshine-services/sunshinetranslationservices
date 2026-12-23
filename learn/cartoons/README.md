@@ -1,1 +1,0 @@
-Cartoon catchphrases learning tool.

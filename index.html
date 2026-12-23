@@ -488,10 +488,27 @@ function render(l){
   document.getElementById('f-out').textContent='';
   try{localStorage.setItem('stsLang',l)}catch(e){}
 }
-/* switching language keeps the reader at the same spot: anchor on the first block under the sticky menu */
-function keepPlace(fn){const nv=document.querySelector('nav');const off=nv&&/sticky|fixed/.test(getComputedStyle(nv).position)?nv.getBoundingClientRect().bottom:0;let a=null,y=0;
-if(scrollY>0){const mid=off+(innerHeight-off)/2;let bh=1e9;for(const el of document.querySelectorAll(':is(section,header.band) :is(h1,h2,h3,p,li,img,figure,label,.cta,.vc,input,textarea),footer div')){const r=el.getBoundingClientRect();if(!r.height)continue;if(r.top<=mid&&r.bottom>=mid&&r.height<bh){a=el;bh=r.height}else if(!a&&r.top>mid){a=el;break}}if(a)y=a.getBoundingClientRect().top}
-const h=document.documentElement,sb=h.style.scrollBehavior;h.style.scrollBehavior='auto';fn();if(a)scrollBy(0,a.getBoundingClientRect().top-y);h.style.scrollBehavior=sb}
+function keepPlace(fn){
+  /* switching language never moves the page: hold the block at mid-screen (or, if the language switch rebuilt it, its nearest surviving container) at the same spot, also while new pictures and text settle */
+  var nav=document.querySelector('nav'),off=nav&&/sticky|fixed/.test(getComputedStyle(nav).position)?nav.getBoundingClientRect().bottom:0;
+  var html=document.documentElement,sb=html.style.scrollBehavior;html.style.scrollBehavior='auto';
+  if(window.scrollY<=0){fn();html.style.scrollBehavior=sb;return;}
+  var mid=off+(innerHeight-off)/2,a=null;
+  var P=document.elementsFromPoint?document.elementsFromPoint(innerWidth/2,mid):[];
+  for(var q=0;q<P.length;q++){var rr=P[q].getBoundingClientRect();if(P[q]===html||P[q]===document.body)break;if(rr.height>0&&rr.height<innerHeight*.6&&!(nav&&nav.contains(P[q]))){a=P[q];break}}
+  if(!a){var bh=1e9,L=document.querySelectorAll(':is(section,header.band) :is(h1,h2,h3,p,li,img,figure,label,.cta,.vc,input,textarea,summary),footer');
+  for(var i=0;i<L.length;i++){var r=L[i].getBoundingClientRect();if(!r.height)continue;if(r.top<=mid&&r.bottom>=mid&&r.height<bh){a=L[i];bh=r.height}else if(!a&&r.top>mid){a=L[i];break}}}
+  var chain=[];for(var n=a;n&&n!==document.body;n=n.parentElement)chain.push([n,n.getBoundingClientRect().top,n.parentElement?Array.prototype.indexOf.call(n.parentElement.children,n):0]);
+  var H0=html.scrollHeight;
+  fn();
+  if(html.scrollHeight<H0){html.style.minHeight=H0+'px';var rel=function(){var y=window.scrollY;html.style.minHeight='';if(y+innerHeight>html.scrollHeight){html.style.minHeight=H0+'px'}else{removeEventListener('scroll',rel)}};addEventListener('scroll',rel,{passive:true})}
+  function fix(){var ok=function(e){return e.isConnected&&e.getClientRects().length};for(var k=0;k<chain.length;k++){if(!ok(chain[k][0]))continue;var el=chain[k][0],lv=k;for(var j=k-1;j>=0;j--){var c=el.children[chain[j][2]];if(!c||!c.getClientRects().length)break;el=c;lv=j}var d=el.getBoundingClientRect().top-chain[lv][1];if(Math.abs(d)>.5)window.scrollBy(0,d);return}}
+  fix();
+  var t0=Date.now(),stop=false,ev=['wheel','touchstart','keydown','mousedown'];
+  function cancel(){stop=true}
+  ev.forEach(function(x){addEventListener(x,cancel,{passive:true})});
+  (function loop(){if(stop||Date.now()-t0>1200){ev.forEach(function(x){removeEventListener(x,cancel)});html.style.scrollBehavior=sb;return}fix();requestAnimationFrame(loop)})();
+}
 ['en','ru','uk','de'].forEach(x=>document.getElementById('l-'+x).addEventListener('click',()=>keepPlace(()=>render(x))));
 document.getElementById('lang').addEventListener('keydown',e=>{const o=['en','ru','uk','de'],i=o.indexOf(L);let n=null;if(e.key==='ArrowRight')n=o[(i+1)%4];if(e.key==='ArrowLeft')n=o[(i+3)%4];if(n){e.preventDefault();keepPlace(()=>render(n));document.getElementById('l-'+n).focus()}});
 const STYPE={sled_uk:[5,'en'],sled_ru:[5,'en'],dthsc_uk:[3,'en'],dthsc_ru:[3,'en'],dipua:[6,'uk'],dthru:[3,'ru'],poaua:[11,'uk'],wvuk:[13,['en','uk']],wvru:[13,['en','ru']],apstuk:[11,'en'],trnuk:[6,'en'],musuk:[1,'en'],bcuk:[0,'en'],bru10:[0,'ru'],tdua:[4,'uk'],med058:[10,'ru'],ukssr:[0,'uk'],ussr:[0,'ru'],dvua:[2,'uk'],bc:[0,'en'],pr:[9,'ru'],tk:[7,'ru'],tku:[7,'uk'],mus:[1,'en'],mil:[8,'ru'],dipl:[6,'ru'],fsu_ru:[6,'en'],fsu_uk:[6,'en'],trn:[6,'en'],milua:[8,'uk'],att:[6,'ru'],bua90:[0,'uk'],med:[10,'uk'],crt:[9,'uk'],pas:[4,'ru'],plc:[5,'ru'],plcua:[5,'uk'],poa:[11,'ru'],apst:[11,'en'],dua:[3,'uk'],dcru:[2,'ru'],mua:[1,'uk'],mru:[1,'ru'],dl:[12,'ru'],ua:[0,'uk'],dlua:[12,'uk'],dlsc:[12,'en']};

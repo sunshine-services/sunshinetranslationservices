@@ -1,0 +1,22 @@
+{
+ "host": "sunshinetranslationservices.com",
+ "langs": [
+  "en",
+  "ru",
+  "uk",
+  "de"
+ ],
+ "lang_key": "stsLang",
+ "max_kb": 170,
+ "partials": [],
+ "versioned": [
+  "/learn/sitenav.js",
+  "/learn/speech.js"
+ ],
+ "allow_text": [],
+ "expected_unlinked": [],
+ "same_in_all_languages": [
+  "hl2"
+ ],
+ "skip_browser": []
+}

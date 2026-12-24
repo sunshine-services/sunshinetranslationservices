@@ -191,7 +191,7 @@ nav .logo>span{display:flex!important;flex-direction:column;align-items:flex-sta
 #l-uk:not([aria-checked=true]){color:light-dark(#a84f00,#ff9a3c)}
 #l-en:not([aria-checked=true]){color:light-dark(#2f69c2,#7fb0f5)}
 #l-ru:not([aria-checked=true]){color:light-dark(#d52b1e,#ff6b5e)}
-#l-de:not([aria-checked=true]){color:light-dark(#111,#ececec)}</style></head>
+#l-de:not([aria-checked=true]){color:light-dark(#111,#ececec)}</style><!-- titles --><script>window.PAGE_TITLES={"en":"Certified Russian, Ukrainian & German Translation | Sunshine Translation Services, SC","ru":"Сертифицированный перевод с русского, украинского и немецкого | Sunshine Translation Services, SC","uk":"Сертифікований переклад з української, російської та німецької | Sunshine Translation Services, SC","de":"Beglaubigte Übersetzungen Russisch, Ukrainisch, Deutsch | Sunshine Translation Services, SC"}</script><!-- /titles --></head>
 <body>
 
 
@@ -466,7 +466,7 @@ T.en.pa='Matthew Yinger and Julia';T.en.lt='Language';
 let L='en';
 function esc(s){return s.replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function render(l){
-  L=l; {const alt=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');if(alt&&history.replaceState){try{const u=new URL(alt.href);if(u.pathname!==location.pathname)history.replaceState(null,'',u.pathname+location.search+location.hash)}catch(e){}}} document.documentElement.lang=l;
+  L=l; if(window.PAGE_TITLES&&PAGE_TITLES[l])document.title=PAGE_TITLES[l]; {const alt=document.querySelector('link[rel="alternate"][hreflang="'+l+'"]');if(alt&&history.replaceState){try{const u=new URL(alt.href);if(u.pathname!==location.pathname)history.replaceState(null,'',u.pathname+location.search+location.hash)}catch(e){}}} document.documentElement.lang=l;
   document.querySelectorAll('[data-i]').forEach(e=>{const v=T[l][e.dataset.i];if(v)e.textContent=v});
   document.querySelector('[data-i-alt]').alt=T[l].pa;
   document.getElementById('lang').setAttribute('aria-label',T[l].lt);

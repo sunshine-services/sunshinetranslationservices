@@ -95,6 +95,12 @@ def localize():
         s = read(p)
         s2 = re.sub(r'<!-- languages -->.*?<!-- /languages -->', '', s, flags=re.S)
         s2 = re.sub(r'(<link rel="canonical"[^>]*>)', lambda m: m.group(1) + alt_block(p), s2, count=1)
+        # page titles in every language, so the browser tab follows the language switch
+        s2 = re.sub(r'<!-- titles -->.*?<!-- /titles -->', '', s2, flags=re.S)
+        en_t = html.unescape(re.search(r'<title>(.*?)</title>', s2, re.S).group(1))
+        tt = {'en': en_t}; tt.update({l: v[0] for l, v in L['seo'].get(p, {}).items()})
+        tj = json.dumps(tt, ensure_ascii=False, separators=(',', ':')).replace('</', '<\\/')
+        s2 = s2.replace('</head>', '<!-- titles --><script>window.PAGE_TITLES=%s</script><!-- /titles --></head>' % tj, 1)
         if s2 != s: write(p, s2)
     def relink(h, l):
         def fix(m):
